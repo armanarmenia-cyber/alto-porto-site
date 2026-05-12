@@ -1,0 +1,28 @@
+# Netlify build & deploy configuration for alto porto.
+# Static site — no build step required. Netlify just publishes this folder.
+
+[build]
+  publish = "."
+  # No command — pure static, nothing to build.
+  command = ""
+
+# Cache the JSON data lightly so updates show up fast.
+[[headers]]
+  for = "/data/*.json"
+  [headers.values]
+    Cache-Control = "public, max-age=60, must-revalidate"
+
+# Long-cache the font file (it changes very rarely).
+[[headers]]
+  for = "/Costigue.ttf"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Recommended security headers.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "interest-cohort=()"

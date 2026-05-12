@@ -1,0 +1,15 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*~
+.idea/
+.vscode/
+
+# Local Netlify state (if Netlify CLI is ever used here)
+.netlify/
+
+# Secrets — never push these
+*token*.txt
+*key*.txt
+*.env
+.env.local
