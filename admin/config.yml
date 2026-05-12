@@ -1,0 +1,100 @@
+# Decap CMS configuration for alto porto.
+#
+# Edit anything in this file? Commit & push it (or just edit on GitHub directly),
+# Netlify will redeploy and the admin reflects the new fields.
+
+backend:
+  name: git-gateway
+  branch: main
+  commit_messages:
+    update: 'CMS: update {{collection}} "{{slug}}"'
+
+# Allow editing this CMS in real-time while developing (safe to leave on).
+local_backend: false
+
+# Folder where uploaded images go (committed to the repo).
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+
+site_url: https://altoporto.netlify.app
+display_url: https://altoporto.netlify.app
+logo_url: https://altoporto.netlify.app/Costigue.ttf  # placeholder
+
+# Editorial workflow (drafts → review → publish). Keeping it OFF for v1:
+# changes go live immediately on Save → Netlify rebuild → updated site.
+# Set to true later if you want a "Save draft / Publish" two-step flow.
+publish_mode: simple
+
+collections:
+  - name: site
+    label: "Site content"
+    description: "Everything editable on altoporto.pt."
+    files:
+      - name: menu_and_hours
+        label: "Menu & hours"
+        file: "data/site.json"
+        format: json
+        editor:
+          preview: false
+        fields:
+          - label: "Menu"
+            name: menu
+            widget: object
+            collapsed: false
+            fields:
+              - label: "Dinner"
+                name: dinner
+                widget: list
+                label_singular: "Dinner group"
+                summary: '{{fields.title}} — {{fields.items | length}} items'
+                collapsed: false
+                fields:
+                  - {label: "Group title", name: title, widget: string, hint: "e.g. to nibble"}
+                  - {label: "Chapter number", name: chapter, widget: string, required: false, hint: "e.g. i. ii. iii. iv."}
+                  - label: "Items"
+                    name: items
+                    widget: list
+                    label_singular: "Item"
+                    summary: '{{fields.name}} — {{fields.price}}'
+                    fields:
+                      - {label: "Name", name: name, widget: string}
+                      - {label: "Price (€)", name: price, widget: string, pattern: ['^[0-9]+([\.,][0-9]+)?$', 'Price must be a number, e.g. 12 or 12.50']}
+              - label: "Brunch"
+                name: brunch
+                widget: list
+                label_singular: "Brunch group"
+                summary: '{{fields.title}} — {{fields.items | length}} items'
+                collapsed: false
+                fields:
+                  - {label: "Group title", name: title, widget: string, hint: "e.g. eggs & signatures"}
+                  - {label: "Chapter number", name: chapter, widget: string, required: false}
+                  - label: "Items"
+                    name: items
+                    widget: list
+                    label_singular: "Item"
+                    summary: '{{fields.name}} — {{fields.price}}'
+                    fields:
+                      - {label: "Name", name: name, widget: string}
+                      - {label: "Price (€)", name: price, widget: string, pattern: ['^[0-9]+([\.,][0-9]+)?$', 'Price must be a number']}
+
+          - label: "Hours"
+            name: hours
+            widget: object
+            collapsed: false
+            fields:
+              - {label: "Dinner hours line", name: dinner, widget: string, hint: "e.g. Wed — Mon · 19:00 – 23:00"}
+              - {label: "Brunch hours line", name: brunch, widget: string, hint: "e.g. Sat — Mon · 10:00 – 16:00"}
+
+          - label: "Contact & basics"
+            name: contact
+            widget: object
+            collapsed: true
+            fields:
+              - {label: "Address line 1", name: address_line1, widget: string}
+              - {label: "Address line 2", name: address_line2, widget: string}
+              - {label: "Google Maps URL", name: maps_url, widget: string}
+              - {label: "Phone (display)", name: phone, widget: string, hint: "e.g. +351 920 112 892"}
+              - {label: "Email", name: email, widget: string}
+              - {label: "Instagram handle", name: instagram_handle, widget: string, hint: "e.g. @alto.porto"}
+              - {label: "Instagram URL", name: instagram_url, widget: string}
+              - {label: "Booking URL (TheFork widget)", name: booking_url, widget: string}
