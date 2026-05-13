@@ -13,3 +13,19 @@ Thumbs.db
 *key*.txt
 *.env
 .env.local
+
+# Original high-res photos — only the web-optimized 01–12.jpg versions are pushed.
+# The 5–12 MB originals are kept locally for re-export if needed but never pushed.
+photos/*
+!photos/01.jpg
+!photos/02.jpg
+!photos/03.jpg
+!photos/04.jpg
+!photos/05.jpg
+!photos/06.jpg
+!photos/07.jpg
+!photos/08.jpg
+!photos/09.jpg
+!photos/10.jpg
+!photos/11.jpg
+!photos/12.jpg
