@@ -3,7 +3,6 @@
     "dinner": [
       {
         "title": "to nibble",
-        "chapter": "i.",
         "items": [
           {
             "name": "bread & homemade nori butter",
@@ -13,11 +12,11 @@
             "name": "baby carrots with cashew cream",
             "price": "8"
           }
-        ]
+        ],
+        "chapter": "i."
       },
       {
         "title": "to start",
-        "chapter": "ii.",
         "items": [
           {
             "name": "roasted peppers with anchovies & cream cheese",
@@ -47,11 +46,11 @@
             "name": "shrimp with mango in wasabi mayo",
             "price": "15"
           }
-        ]
+        ],
+        "chapter": "ii."
       },
       {
         "title": "to continue",
-        "chapter": "iii.",
         "items": [
           {
             "name": "quinoa & mushroom parcel, carrot purée",
@@ -81,11 +80,11 @@
             "name": "ribeye steak with tagliata of leek & spinach",
             "price": "27"
           }
-        ]
+        ],
+        "chapter": "iii."
       },
       {
         "title": "to finish",
-        "chapter": "iv.",
         "items": [
           {
             "name": "basque cheesecake",
@@ -107,7 +106,8 @@
             "name": "bubble mochi with melon",
             "price": "5"
           }
-        ]
+        ],
+        "chapter": "iv."
       }
     ],
     "brunch": [
@@ -201,8 +201,8 @@
     ]
   },
   "hours": {
-    "dinner": "Wed — Mon · 19:00 – 23:00",
-    "brunch": "Sat — Mon · 10:00 – 16:00"
+    "dinner": "Daily · 19:00 – 23:00",
+    "brunch": "Sat - Sun · 10:00 – 16:00"
   },
   "contact": {
     "address_line1": "Rua de Cedofeita, 333",
