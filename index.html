@@ -97,12 +97,13 @@
   :root{
     --ink:#1a1612;
     --ink-soft:#2a221c;
-    --paper:#efe8d7;       /* warmer cream */
-    --paper-deep:#e6dcc4;
+    --paper:#ece3d0;       /* cream, slightly cooler than before — less yellow */
+    --paper-deep:#e0d6bd;
     --cream:#f6f0e0;
-    --wine:#7a3a2c;        /* softer terracotta-wine */
-    --gold:#b8916a;
-    --gold-soft:#d8b88e;
+    --wine:#bd3a26;        /* vibrant terracotta — was muted #7a3a2c */
+    --wine-deep:#8a2918;   /* darker variant for hover / pressed states */
+    --gold:#c39870;        /* slightly warmer/brighter */
+    --gold-soft:#e8b87a;
     --muted:#7a7060;
     --line:rgba(26,22,18,0.14);
 
@@ -262,15 +263,15 @@
     animation:rise 1.4s var(--ease) 1.6s forwards;
   }
   .hero-title-it{
-    font-family:var(--accent);
-    font-weight:300;
-    font-style:italic;
-    font-size:clamp(24px, 3.4vw, 46px);
+    font-family:var(--sans);
+    font-weight:400;
+    font-size:11px;
     color:var(--gold-soft);
-    letter-spacing:.005em;
+    letter-spacing:.32em;
+    text-transform:uppercase;
     line-height:1;
-    overflow:hidden;
-    padding-left:.15em;
+    padding-left:.4em;
+    margin-top:18px;
     opacity:0;
     animation:fadeUp 1.2s var(--ease) 2.05s forwards;
   }
@@ -649,10 +650,9 @@
   }
   .gallery-item img{
     width:100%; height:100%; object-fit:cover;
-    transition:transform 1.4s var(--ease), filter .6s var(--ease);
-    filter:saturate(.9);
+    transition:transform 1.4s var(--ease);
   }
-  .gallery-item:hover img{ transform:scale(1.08); filter:saturate(1.05) }
+  .gallery-item:hover img{ transform:scale(1.06) }
   .gallery-item::after{
     content:""; position:absolute; inset:0;
     background:linear-gradient(180deg, transparent 55%, rgba(26,22,18,.5));
@@ -819,7 +819,25 @@
 
   /* ---------------- Mobile ---------------- */
   @media (max-width:780px){
-    .hero-content{ padding:100px 28px 40px }
+    /* HERO — fit everything (title + hours + Reserve button) into the first
+       viewport on phones. Switch to 100svh so iOS Safari's collapsing
+       address bar doesn't push content below the fold. Smaller title and
+       tighter spacing keep the Reserve CTA above the fold on common screens. */
+    .hero{ height:100svh; min-height:540px; }
+    .hero-content{ padding:84px 22px 28px }
+    .hero-title{ font-size:clamp(58px, 18vw, 100px); line-height:.92 }
+    .hero-title-it{ font-size:10px; letter-spacing:.28em; margin-top:12px; padding-left:.3em }
+    .hero-tagline{ font-size:10px; letter-spacing:.28em }
+    .hero-meta{
+      flex-direction:column;
+      align-items:flex-start;
+      margin-top:24px;
+      gap:14px;
+    }
+    .hero-meta-block{ font-size:10px; letter-spacing:.2em; line-height:1.7 }
+    .hero-meta-block strong{ margin-bottom:2px }
+    .hero-cta{ padding:13px 24px; font-size:10px; letter-spacing:.22em; align-self:flex-start }
+
     .menu-section, .gallery, .insta, .story, .statement, .wine-note{
       padding-left:24px; padding-right:24px
     }
@@ -967,15 +985,28 @@
       <h2 class="reveal">lately</h2>
       <a class="insta-handle" href="https://www.instagram.com/alto.porto/" target="_blank" rel="noopener">@alto.porto ↗</a>
     </div>
-    <!-- Live Instagram feed via Smash Balloon on altoporto.pt. Auto-updates. -->
+    <!-- Live Instagram feed via Smash Balloon on altoporto.pt. Auto-updates.
+         The iframe page (altoporto.pt/instagram-embed/) posts its height via
+         postMessage so we can resize this iframe and avoid an internal scroll. -->
     <iframe
+      id="instaIframe"
       class="insta-iframe"
       src="https://altoporto.pt/instagram-embed/"
       title="alto porto on Instagram"
       loading="lazy"
       referrerpolicy="no-referrer-when-downgrade"
-      style="width:100%; min-height:560px; border:0; background:transparent; display:block;">
+      scrolling="no"
+      style="width:100%; height:600px; border:0; background:transparent; display:block; overflow:hidden;">
     </iframe>
+    <script>
+      window.addEventListener('message', function(e){
+        if (!e.data || e.data.type !== 'alto-ig-height') return;
+        var h = parseInt(e.data.height, 10);
+        if (!h || h < 200 || h > 5000) return;
+        var frame = document.getElementById('instaIframe');
+        if (frame) frame.style.height = h + 'px';
+      });
+    </script>
   </div>
 </section>
 
