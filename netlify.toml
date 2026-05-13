@@ -6,6 +6,10 @@
   # No command — pure static, nothing to build.
   command = ""
 
+# Netlify Functions live in site/netlify/functions/ — picked up automatically.
+[functions]
+  directory = "netlify/functions"
+
 # Cache the JSON data lightly so updates show up fast.
 [[headers]]
   for = "/data/*.json"

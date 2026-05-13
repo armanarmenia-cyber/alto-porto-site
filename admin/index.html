@@ -3,31 +3,375 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex" />
+  <meta name="robots" content="noindex,nofollow" />
   <title>alto porto — content editor</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
-    body{font-family:'Inter',system-ui,sans-serif}
-    /* Subtle restyle of Decap's login screen to match brand */
-    .nc-loginButton{background:#1a1612 !important; border-radius:999px !important}
+    :root{
+      --ink:#1a1612;
+      --paper:#efe8d7;
+      --cream:#f8f3e6;
+      --wine:#7a3a2c;
+      --gold:#b8916a;
+      --muted:#7a7060;
+      --line:rgba(26,22,18,.14);
+      --ok:#3b7a4f;
+      --err:#a23a2c;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:'Inter',-apple-system,system-ui,sans-serif;
+      font-weight:300;
+      background:var(--paper);
+      color:var(--ink);
+      line-height:1.55;
+      min-height:100vh;
+      padding:36px 24px;
+    }
+    .wrap{max-width:940px;margin:0 auto}
+    h1{font-weight:500;font-size:24px;letter-spacing:-.01em;margin-bottom:4px}
+    .sub{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-bottom:28px}
+    .panel{
+      background:#fff;border:1px solid var(--line);border-radius:6px;
+      padding:28px 32px;box-shadow:0 1px 0 rgba(26,22,18,.04);
+      margin-bottom:18px;
+    }
+    label{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;font-weight:500}
+    input[type=password], input[type=text]{
+      width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:4px;
+      font-family:inherit;font-size:14px;background:#fcfaf3;color:var(--ink);
+    }
+    input:focus, textarea:focus{outline:none;border-color:var(--ink)}
+    textarea{
+      width:100%;min-height:440px;padding:18px 20px;border:1px solid var(--line);border-radius:4px;
+      font-family:Menlo,Consolas,monospace;font-size:13px;line-height:1.7;
+      background:#fcfaf3;color:var(--ink);resize:vertical;
+    }
+    button{
+      font-family:inherit;font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;
+      padding:14px 28px;border:1px solid var(--ink);border-radius:999px;cursor:pointer;
+      background:var(--ink);color:var(--cream);transition:background .25s,color .25s;
+    }
+    button.ghost{background:transparent;color:var(--ink)}
+    button:hover{opacity:.85}
+    button:disabled{opacity:.4;cursor:not-allowed}
+    .actions{display:flex;align-items:center;gap:16px;margin-top:18px;flex-wrap:wrap}
+    .hint{font-size:12px;color:var(--muted)}
+    .status{font-size:13px;padding:12px 16px;border-radius:4px;display:none;margin-top:14px;line-height:1.5}
+    .status.show{display:block}
+    .status.ok{background:#e8f1ea;color:var(--ok);border:1px solid #cfe3d5}
+    .status.err{background:#f5e4e1;color:var(--err);border:1px solid #ebccc6}
+
+    .login{max-width:440px;margin:80px auto;text-align:center}
+    .login .panel{padding:36px 36px}
+
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    @media (max-width:640px){ .row{grid-template-columns:1fr} }
+
+    details{margin-top:12px}
+    summary{cursor:pointer;font-size:12px;color:var(--ink);font-weight:500}
+    pre{background:var(--paper);padding:12px 16px;border-radius:4px;font-size:12px;margin-top:8px;line-height:1.5;overflow-x:auto}
+
+    .top-bar{
+      display:flex;justify-content:space-between;align-items:center;
+      margin-bottom:24px;flex-wrap:wrap;gap:12px;
+    }
+    .top-bar a{color:var(--muted);font-size:11px;letter-spacing:.22em;text-transform:uppercase;text-decoration:none}
+    .top-bar a:hover{color:var(--ink)}
   </style>
-  <!-- Netlify Identity widget — used for login. Loaded BEFORE Decap so it's ready when Decap initialises. -->
-  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 </head>
 <body>
-  <!-- Decap CMS app mounts here -->
-  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
-  <script>
-    // After successful login, redirect to admin if user lands here directly.
-    if (window.netlifyIdentity) {
-      window.netlifyIdentity.on('init', user => {
-        if (!user) {
-          window.netlifyIdentity.on('login', () => {
-            document.location.href = '/admin/';
-          });
-        }
-      });
+  <div class="wrap">
+
+    <!-- Login view -->
+    <div id="loginView" class="login" hidden>
+      <h1>alto porto · admin</h1>
+      <p class="sub">Sign in to edit</p>
+      <div class="panel">
+        <label for="pw">Password</label>
+        <input id="pw" type="password" autocomplete="current-password" />
+        <div class="actions">
+          <button id="loginBtn">Sign in</button>
+        </div>
+        <div id="loginStatus" class="status err"></div>
+      </div>
+    </div>
+
+    <!-- Editor view -->
+    <div id="editorView" hidden>
+      <div class="top-bar">
+        <div>
+          <h1>alto porto · admin</h1>
+          <div class="sub">Edit menu, hours, contact</div>
+        </div>
+        <div>
+          <a href="/" target="_blank">View site ↗</a> &nbsp;·&nbsp;
+          <a href="#" id="logoutBtn">Log out</a>
+        </div>
+      </div>
+
+      <!-- MENU panel -->
+      <div class="panel">
+        <label>Menu</label>
+        <div class="hint" style="margin-bottom:10px">
+          Paste / edit the menu below. Each <b>section</b> header in <code>UPPERCASE</code> (<code>DINNER</code> or <code>BRUNCH</code>). Then group titles (e.g. <code>to nibble</code>) on their own lines. Items as <code>name — price</code> (or just <code>name price</code> — the last number is the price).
+          <details>
+            <summary>Show example</summary>
+<pre>DINNER
+
+to nibble
+bread &amp; homemade nori butter — 5
+baby carrots with cashew cream — 8
+
+to start
+roasted peppers with anchovies &amp; cream cheese — 11
+burrata salad — 13
+
+to continue
+ribeye steak — 27
+
+to finish
+basque cheesecake — 8
+
+
+BRUNCH
+
+eggs &amp; signatures
+benedict dranniki — 14
+shakshuka — 12
+
+small &amp; bigger
+salmon toast — 12
+seafood risotto — 16
+
+sweet
+basque cheesecake — 8
+seasonal french toast — 10</pre>
+          </details>
+        </div>
+        <textarea id="menuText" spellcheck="false" placeholder="Loading current menu..."></textarea>
+        <div id="menuStatus" class="status"></div>
+      </div>
+
+      <!-- HOURS panel -->
+      <div class="panel">
+        <label>Hours</label>
+        <div class="row">
+          <div>
+            <div class="hint" style="margin-bottom:6px">Dinner hours</div>
+            <input id="dinnerHours" type="text" placeholder="Wed — Mon · 19:00 – 23:00" />
+          </div>
+          <div>
+            <div class="hint" style="margin-bottom:6px">Brunch hours</div>
+            <input id="brunchHours" type="text" placeholder="Sat — Mon · 10:00 – 16:00" />
+          </div>
+        </div>
+        <div id="hoursStatus" class="status"></div>
+      </div>
+
+      <!-- Save -->
+      <div class="actions">
+        <button id="saveBtn">Save &amp; publish</button>
+        <button id="reloadBtn" class="ghost">Reload from site</button>
+        <span class="hint" id="globalHint"></span>
+      </div>
+      <div id="globalStatus" class="status"></div>
+    </div>
+
+  </div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const STORAGE_KEY = 'alto-admin-pw';
+
+/* ---------- format <-> text ---------- */
+function menuToText(menu){
+  const out = [];
+  for (const sec of ['dinner', 'brunch']){
+    if (!menu[sec]) continue;
+    out.push(sec.toUpperCase());
+    out.push('');
+    for (const g of menu[sec]){
+      out.push(g.title);
+      for (const it of g.items) out.push(`${it.name} — ${it.price}`);
+      out.push('');
     }
-  </script>
+  }
+  return out.join('\n').trim() + '\n';
+}
+
+function parseMenu(text){
+  const sections = {};
+  let curSec = null, curGroup = null;
+  for (const raw of text.split(/\r?\n/)){
+    const line = raw.split('#')[0].replace(/\s+$/, '');
+    if (!line.trim()){ curGroup = null; continue; }
+    const s = line.trim();
+
+    // Section header: all caps letters/spaces, no number, no |
+    if (/^[A-Z][A-Z\s]+$/.test(s) && !/\d/.test(s) && !s.includes('|')){
+      curSec = s.toLowerCase();
+      sections[curSec] = [];
+      curGroup = null;
+      continue;
+    }
+    if (!curSec) throw new Error(`Line outside any section: "${raw}". Add DINNER or BRUNCH header above it.`);
+
+    // Pipe-separated path
+    if (s.includes('|')){
+      const parts = s.split('|').map(p => p.trim());
+      const last = parts[parts.length - 1];
+      if (/^[0-9]+([.,][0-9]+)?$/.test(last)){
+        if (!curGroup) throw new Error(`Item "${s}" has no group title above it.`);
+        const name = parts.slice(0, -1).join(' | ');
+        curGroup.items.push({name, price: last.replace(',', '.')});
+      } else {
+        curGroup = {title: parts[0], items: []};
+        if (parts[1]) curGroup.chapter = parts[1];
+        sections[curSec].push(curGroup);
+      }
+      continue;
+    }
+
+    // Natural format: ends with a number?
+    const m = s.match(/^(.*?)[\s—\-–:]*\s+([0-9]+(?:[.,][0-9]+)?)\s*€?\s*$/);
+    if (m && m[1].trim().length){
+      if (!curGroup) throw new Error(`Item "${s}" has no group title above it.`);
+      const name = m[1].trim().replace(/[\s—\-–:]+$/, '');
+      curGroup.items.push({name, price: m[2].replace(',', '.')});
+    } else {
+      curGroup = {title: s, items: []};
+      sections[curSec].push(curGroup);
+    }
+  }
+
+  // Auto-assign chapter labels to dinner groups (i. ii. iii. iv. ...)
+  if (sections.dinner){
+    const romans = ['i.', 'ii.', 'iii.', 'iv.', 'v.', 'vi.', 'vii.', 'viii.'];
+    sections.dinner.forEach((g, i) => {
+      if (!g.chapter && i < romans.length) g.chapter = romans[i];
+    });
+  }
+  return sections;
+}
+
+/* ---------- load current site.json ---------- */
+async function loadSite(){
+  $('menuText').value = 'Loading...';
+  $('menuText').disabled = true;
+  $('dinnerHours').value = '';
+  $('brunchHours').value = '';
+  try {
+    const r = await fetch('/data/site.json', {cache:'no-store'});
+    const data = await r.json();
+    $('menuText').value = menuToText(data.menu || {});
+    $('menuText').disabled = false;
+    if (data.hours){
+      $('dinnerHours').value = data.hours.dinner || '';
+      $('brunchHours').value = data.hours.brunch || '';
+    }
+  } catch (e){
+    $('menuText').value = '';
+    $('menuText').disabled = false;
+    showStatus('globalStatus', 'Could not load current data: ' + e.message, 'err');
+  }
+}
+
+/* ---------- save via Netlify Function ---------- */
+async function save(){
+  clearStatus('globalStatus');
+  $('saveBtn').disabled = true;
+  $('globalHint').textContent = 'Saving...';
+  try {
+    const menu = parseMenu($('menuText').value);
+    if (Object.keys(menu).length === 0) throw new Error('No sections parsed — add at least DINNER or BRUNCH header.');
+
+    const password = sessionStorage.getItem(STORAGE_KEY) || '';
+    const r = await fetch('/.netlify/functions/update-menu', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        password,
+        menu,
+        hours: {
+          dinner: $('dinnerHours').value.trim(),
+          brunch: $('brunchHours').value.trim(),
+        },
+      }),
+    });
+    const body = await r.json().catch(() => ({error: 'Bad response from server'}));
+    if (!r.ok){
+      if (r.status === 401){
+        sessionStorage.removeItem(STORAGE_KEY);
+        showLogin();
+        return;
+      }
+      throw new Error(body.error || 'HTTP ' + r.status);
+    }
+
+    const total = Object.values(menu).reduce((n, secs) => n + secs.reduce((m,g) => m + g.items.length, 0), 0);
+    showStatus('globalStatus',
+      `Saved — ${total} menu items committed. The site will rebuild in ~30 seconds. Refresh altoporto.netlify.app to see it.`,
+      'ok');
+    $('globalHint').textContent = '';
+  } catch (e){
+    showStatus('globalStatus', 'Save failed: ' + e.message, 'err');
+    $('globalHint').textContent = '';
+  } finally {
+    $('saveBtn').disabled = false;
+  }
+}
+
+/* ---------- auth via stored password ---------- */
+async function tryLogin(pw){
+  const r = await fetch('/.netlify/functions/update-menu', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({password: pw, probe: true}),
+  });
+  return r.status === 200;
+}
+
+async function doLogin(){
+  clearStatus('loginStatus');
+  const pw = $('pw').value;
+  if (!pw){ showStatus('loginStatus','Enter password','err'); return; }
+  $('loginBtn').disabled = true;
+  const ok = await tryLogin(pw);
+  $('loginBtn').disabled = false;
+  if (ok){
+    sessionStorage.setItem(STORAGE_KEY, pw);
+    showEditor();
+  } else {
+    showStatus('loginStatus','Wrong password','err');
+  }
+}
+
+function showLogin(){ $('loginView').hidden = false; $('editorView').hidden = true; }
+function showEditor(){ $('loginView').hidden = true; $('editorView').hidden = false; loadSite(); }
+function showStatus(id, msg, kind){ const el=$(id); el.textContent=msg; el.className='status show '+kind; }
+function clearStatus(id){ $(id).classList.remove('show','ok','err'); $(id).textContent=''; }
+
+window.addEventListener('load', async () => {
+  $('loginBtn').addEventListener('click', doLogin);
+  $('pw').addEventListener('keypress', e => { if (e.key === 'Enter') doLogin(); });
+  $('saveBtn').addEventListener('click', save);
+  $('reloadBtn').addEventListener('click', loadSite);
+  $('logoutBtn').addEventListener('click', e => {
+    e.preventDefault();
+    sessionStorage.removeItem(STORAGE_KEY);
+    showLogin();
+  });
+
+  const stored = sessionStorage.getItem(STORAGE_KEY);
+  if (stored){
+    const ok = await tryLogin(stored);
+    if (ok) return showEditor();
+    sessionStorage.removeItem(STORAGE_KEY);
+  }
+  showLogin();
+});
+</script>
 </body>
 </html>

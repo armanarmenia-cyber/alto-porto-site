@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>alto porto — paste menu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink:#1a1612;
+      --paper:#efe8d7;
+      --cream:#f8f3e6;
+      --wine:#7a3a2c;
+      --gold:#b8916a;
+      --muted:#7a7060;
+      --line:rgba(26,22,18,0.14);
+      --green:#3b7a4f;
+      --red:#a23a2c;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:'Inter',-apple-system,system-ui,sans-serif;
+      font-weight:300;
+      background:var(--paper);
+      color:var(--ink);
+      line-height:1.55;
+      min-height:100vh;
+      padding:40px 24px;
+    }
+    .wrap{max-width:920px;margin:0 auto}
+    h1{
+      font-family:'Inter',serif;
+      font-weight:500;
+      font-size:28px;
+      letter-spacing:-.01em;
+      margin-bottom:6px;
+    }
+    .sub{
+      font-size:11px;letter-spacing:.28em;text-transform:uppercase;
+      color:var(--muted);
+      margin-bottom:32px;
+    }
+    .panel{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:6px;
+      padding:28px 32px;
+      box-shadow:0 1px 0 rgba(26,22,18,.04);
+    }
+    .nav{
+      display:flex; gap:18px; margin-bottom:32px;
+      font-size:11px; letter-spacing:.22em; text-transform:uppercase;
+      color:var(--muted);
+    }
+    .nav a{color:var(--muted);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+    .nav a:hover{color:var(--ink);border-bottom-color:var(--gold)}
+    .nav a.current{color:var(--ink);border-bottom-color:var(--ink)}
+    .help{
+      font-size:13px; color:var(--muted); line-height:1.6;
+      margin-bottom:18px;
+    }
+    .help code{
+      background:var(--paper);
+      padding:1px 6px;
+      border-radius:3px;
+      font-size:12px;
+      color:var(--ink);
+    }
+    .help details{margin-top:10px}
+    .help summary{cursor:pointer; color:var(--ink); font-weight:500; font-size:13px}
+    .help pre{
+      background:var(--paper); padding:12px 16px; border-radius:4px;
+      font-family:Menlo,Consolas,monospace; font-size:12px;
+      margin-top:8px; overflow-x:auto;
+      line-height:1.5;
+    }
+    textarea{
+      width:100%;
+      min-height:420px;
+      padding:18px 20px;
+      border:1px solid var(--line);
+      border-radius:4px;
+      font-family:Menlo,Consolas,monospace;
+      font-size:13px;
+      line-height:1.7;
+      background:#fcfaf3;
+      color:var(--ink);
+      resize:vertical;
+    }
+    textarea:focus{outline:none; border-color:var(--ink)}
+    .actions{
+      display:flex; align-items:center; gap:16px;
+      margin-top:20px;
+      flex-wrap:wrap;
+    }
+    button{
+      font-family:inherit;
+      font-size:11px; letter-spacing:.22em; text-transform:uppercase;
+      font-weight:500;
+      padding:14px 28px;
+      border:1px solid var(--ink);
+      border-radius:999px;
+      cursor:pointer;
+      background:var(--ink); color:var(--cream);
+      transition:background .25s, color .25s;
+    }
+    button.ghost{background:transparent;color:var(--ink)}
+    button:hover{opacity:.85}
+    button:disabled{opacity:.4; cursor:not-allowed}
+    .status{
+      font-size:13px; line-height:1.5;
+      padding:12px 16px; border-radius:4px;
+      display:none;
+    }
+    .status.show{display:block}
+    .status.ok{background:#e8f1ea; color:var(--green); border:1px solid #cfe3d5}
+    .status.err{background:#f5e4e1; color:var(--red); border:1px solid #ebccc6}
+    .status.info{background:#fcf3e2; color:#7a5d22; border:1px solid #e9d9b0}
+
+    .login{
+      max-width:420px; margin:80px auto; text-align:center;
+    }
+    .login p{margin-bottom:24px; color:var(--muted)}
+
+    .hint{
+      font-size:11px; color:var(--muted); margin-top:8px;
+    }
+  </style>
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- Login state -->
+    <div id="loginView" class="login" hidden>
+      <h1>alto porto — admin</h1>
+      <p class="sub">Please log in</p>
+      <p>Sign in with your Netlify Identity account to edit the menu.</p>
+      <button onclick="netlifyIdentity.open()">Log in</button>
+    </div>
+
+    <!-- Editor state -->
+    <div id="editorView" hidden>
+      <h1>Paste menu</h1>
+      <div class="sub">alto porto · admin</div>
+
+      <div class="nav">
+        <a href="/admin/">Field editor (Decap)</a>
+        <a href="/admin/menu-paste/" class="current">Paste menu (text)</a>
+        <a href="/" target="_blank">View site ↗</a>
+        <a href="#" id="logoutBtn" style="margin-left:auto">Log out</a>
+      </div>
+
+      <div class="panel">
+        <div class="help">
+          Edit / replace the menu below as plain text. Keep the format:
+          <code>SECTION</code> headers (uppercase, alone on line),
+          <code>group title | chapter</code> for groups,
+          <code>item name | price</code> for items, blank line to close a group.
+          <details>
+            <summary>Show format example</summary>
+<pre>DINNER
+
+to nibble | i.
+bread &amp; homemade nori butter | 5
+baby carrots with cashew cream | 8
+
+to start | ii.
+roasted peppers with anchovies &amp; cream cheese | 11
+burrata salad | 13
+
+BRUNCH
+
+eggs &amp; signatures
+benedict dranniki | 14
+shakshuka | 12</pre>
+          </details>
+        </div>
+
+        <textarea id="menuText" spellcheck="false" placeholder="Loading current menu..."></textarea>
+
+        <div class="actions">
+          <button id="saveBtn">Save &amp; publish</button>
+          <button id="reloadBtn" class="ghost">Reload from site</button>
+          <span class="hint" id="hint"></span>
+        </div>
+
+        <div class="status" id="status" style="margin-top:18px"></div>
+      </div>
+    </div>
+
+  </div>
+
+<script>
+/* ---------- Helpers ---------- */
+const $ = id => document.getElementById(id);
+const status = (msg, kind='info') => {
+  const el = $('status');
+  el.textContent = msg;
+  el.className = 'status show ' + kind;
+};
+const clearStatus = () => $('status').classList.remove('show');
+
+/* ---------- menu.txt format parser ---------- */
+function parseMenuText(text){
+  const sections = {};
+  let currentSection = null;
+  let currentGroup = null;
+
+  const lines = text.split(/\r?\n/);
+  for (const raw of lines){
+    const line = raw.split('#')[0].replace(/\s+$/,'');
+    if (!line.trim()){ currentGroup = null; continue; }
+    const stripped = line.trim();
+
+    const isSection = /^[A-Z][A-Z\s]*[A-Z]$|^[A-Z]$/.test(stripped) && !stripped.includes('|');
+    if (isSection){
+      currentSection = stripped.toLowerCase();
+      sections[currentSection] = [];
+      currentGroup = null;
+      continue;
+    }
+
+    if (!currentSection){
+      throw new Error(`Line outside any section: "${raw}". Add a SECTION header (DINNER / BRUNCH) above it.`);
+    }
+
+    if (stripped.includes('|')){
+      const parts = stripped.split('|').map(p => p.trim());
+      const last = parts[parts.length - 1];
+      if (looksLikePrice(last)){
+        if (!currentGroup){
+          throw new Error(`Item without a group: "${raw}". Add a group header above it (e.g. "to start | ii.").`);
+        }
+        const name = parts.slice(0, -1).join(' | ');
+        currentGroup.items.push({ name, price: last });
+      } else {
+        currentGroup = { title: parts[0], items: [] };
+        if (parts.length > 1 && parts[1]) currentGroup.chapter = parts[1];
+        sections[currentSection].push(currentGroup);
+      }
+    } else {
+      currentGroup = { title: stripped, items: [] };
+      sections[currentSection].push(currentGroup);
+    }
+  }
+  return sections;
+}
+
+function looksLikePrice(s){
+  if (!s) return false;
+  const n = parseFloat(s.replace(',', '.'));
+  return !isNaN(n) && isFinite(n);
+}
+
+/* ---------- menu structure → text ---------- */
+function formatMenuText(menu){
+  const lines = [];
+  for (const section of Object.keys(menu)){
+    lines.push(section.toUpperCase());
+    lines.push('');
+    for (const g of menu[section]){
+      const head = g.chapter ? `${g.title} | ${g.chapter}` : g.title;
+      lines.push(head);
+      for (const it of g.items){
+        lines.push(`${it.name} | ${it.price}`);
+      }
+      lines.push('');
+    }
+  }
+  return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
+}
+
+/* ---------- Git Gateway calls ---------- */
+const SITE_JSON_PATH = 'data/site.json';
+const REF = 'main';
+
+function authHeaders(){
+  const user = netlifyIdentity.currentUser();
+  if (!user) throw new Error('Not logged in.');
+  return user.jwt().then(token => ({
+    'Authorization': `Bearer ${token}`,
+    'Content-Type': 'application/json'
+  }));
+}
+
+async function loadSiteJson(){
+  const headers = await authHeaders();
+  const r = await fetch(`/.netlify/git/github/contents/${SITE_JSON_PATH}?ref=${REF}`, { headers });
+  if (!r.ok) throw new Error(`Load failed: HTTP ${r.status} — ${await r.text()}`);
+  const body = await r.json();
+  // GitHub returns base64-encoded content. Decode it.
+  const content = atob(body.content.replace(/\n/g, ''));
+  // Properly handle UTF-8 (atob returns bytes; we need to convert to Unicode).
+  const bytes = Uint8Array.from(content, c => c.charCodeAt(0));
+  const text = new TextDecoder('utf-8').decode(bytes);
+  return { sha: body.sha, data: JSON.parse(text) };
+}
+
+async function saveSiteJson(newData, sha, commitMessage){
+  const headers = await authHeaders();
+  const jsonText = JSON.stringify(newData, null, 2) + '\n';
+  // Encode UTF-8 → base64
+  const bytes = new TextEncoder().encode(jsonText);
+  let binary = '';
+  bytes.forEach(b => binary += String.fromCharCode(b));
+  const contentB64 = btoa(binary);
+
+  const body = JSON.stringify({
+    message: commitMessage,
+    content: contentB64,
+    sha,
+    branch: REF
+  });
+
+  const r = await fetch(`/.netlify/git/github/contents/${SITE_JSON_PATH}`, {
+    method: 'PUT',
+    headers,
+    body
+  });
+  if (!r.ok) throw new Error(`Save failed: HTTP ${r.status} — ${await r.text()}`);
+  return r.json();
+}
+
+/* ---------- Flow ---------- */
+let currentSha = null;
+
+async function loadIntoTextarea(){
+  $('menuText').value = 'Loading...';
+  $('menuText').disabled = true;
+  clearStatus();
+  try {
+    const { sha, data } = await loadSiteJson();
+    currentSha = sha;
+    $('menuText').value = formatMenuText(data.menu || {});
+    $('menuText').disabled = false;
+    $('hint').textContent = `Loaded — ${countItems(data.menu)} items.`;
+  } catch (e) {
+    $('menuText').value = '';
+    $('menuText').disabled = false;
+    status('Could not load current menu: ' + e.message, 'err');
+  }
+}
+
+function countItems(menu){
+  if (!menu) return 0;
+  let n = 0;
+  for (const s of Object.values(menu)) for (const g of s) n += g.items.length;
+  return n;
+}
+
+async function onSave(){
+  clearStatus();
+  $('saveBtn').disabled = true;
+  $('hint').textContent = 'Saving...';
+  try {
+    const parsed = parseMenuText($('menuText').value);
+    if (Object.keys(parsed).length === 0) throw new Error('No sections parsed — at least one (DINNER / BRUNCH) is required.');
+
+    // Re-fetch latest to get the freshest sha (in case someone else just edited).
+    const { sha, data } = await loadSiteJson();
+    data.menu = parsed;
+    const newItems = countItems(parsed);
+    const stamp = new Date().toISOString().slice(0,16).replace('T', ' ');
+    await saveSiteJson(data, sha, `CMS: bulk menu update — ${newItems} items — ${stamp}`);
+
+    currentSha = null;
+    status(`Saved — ${newItems} items committed. Netlify will redeploy in ~30 seconds.`, 'ok');
+    $('hint').textContent = '';
+  } catch (e) {
+    status('Save failed: ' + e.message, 'err');
+    $('hint').textContent = '';
+  } finally {
+    $('saveBtn').disabled = false;
+  }
+}
+
+/* ---------- Identity wire-up ---------- */
+function showLogin(){ $('loginView').hidden = false; $('editorView').hidden = true; }
+function showEditor(){ $('loginView').hidden = true; $('editorView').hidden = false; loadIntoTextarea(); }
+
+window.addEventListener('load', () => {
+  netlifyIdentity.on('init', user => {
+    if (user) showEditor(); else showLogin();
+  });
+  netlifyIdentity.on('login', () => { netlifyIdentity.close(); showEditor(); });
+  netlifyIdentity.on('logout', () => { showLogin(); });
+
+  $('saveBtn').addEventListener('click', onSave);
+  $('reloadBtn').addEventListener('click', loadIntoTextarea);
+  $('logoutBtn').addEventListener('click', e => { e.preventDefault(); netlifyIdentity.logout(); });
+});
+</script>
+</body>
+</html>

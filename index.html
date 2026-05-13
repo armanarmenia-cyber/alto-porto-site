@@ -308,6 +308,66 @@
   /* scroll-cue removed — it was colliding with the schedule */
   @keyframes fadeUp{to{opacity:1; transform:translateY(0)}}
 
+  /* ============================================================
+     WP THEME OVERRIDE LAYER
+     ------------------------------------------------------------
+     When this site is rendered inside WordPress + Elementor,
+     the host theme (VamTam Fiore) and Elementor itself force
+     button / link colors with high specificity. We need
+     !important on the key colored surfaces so our New Classic
+     palette wins. This block has no effect on the standalone
+     Netlify deploy.
+     ============================================================ */
+  .hero-cta, .hero-cta:link, .hero-cta:visited {
+    color:var(--cream) !important;
+    background:transparent !important;
+    border:1px solid var(--cream) !important;
+    text-decoration:none !important;
+  }
+  .hero-cta:hover {
+    background:var(--cream) !important;
+    color:var(--ink) !important;
+  }
+  .menu-tab {
+    background:transparent !important;
+    color:var(--ink) !important;
+    border:0 !important;
+    box-shadow:none !important;
+  }
+  .menu-tab.active {
+    background:var(--ink) !important;
+    color:var(--cream) !important;
+  }
+  .nav-links a, .nav-links a:link, .nav-links a:visited {
+    color:var(--cream) !important;
+    text-decoration:none !important;
+    background:transparent !important;
+  }
+  .nav-mark, .nav-mark:link, .nav-mark:visited {
+    color:var(--cream) !important;
+    text-decoration:none !important;
+  }
+  .insta-handle, .insta-handle:link, .insta-handle:visited {
+    color:var(--gold-soft) !important;
+    background:transparent !important;
+    border:1px solid var(--gold-soft) !important;
+    text-decoration:none !important;
+  }
+  .insta-handle:hover {
+    background:var(--gold-soft) !important;
+    color:var(--ink) !important;
+  }
+  .footer-block a, .footer-block a:link, .footer-block a:visited {
+    color:#cfc4ad !important;
+    text-decoration:none !important;
+    background:transparent !important;
+  }
+  .footer-block a:hover { color:var(--cream) !important; }
+  .insta-tile, .insta-tile:link, .insta-tile:visited,
+  .gallery-item, .gallery-item:link, .gallery-item:visited {
+    text-decoration:none !important;
+  }
+
   /* ---------------- Marquee (LIGHT, vibrant) ---------------- */
   .marquee{
     background:var(--paper-deep);
