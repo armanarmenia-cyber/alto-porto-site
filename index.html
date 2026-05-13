@@ -885,11 +885,11 @@
       <div class="hero-meta">
         <div class="hero-meta-block">
           <strong>Dinner</strong>
-          Wed — Mon · 19:00 – 23:00
+          <span data-hours="dinner">Wed — Mon · 19:00 – 23:00</span>
         </div>
         <div class="hero-meta-block">
           <strong>Weekend Brunch</strong>
-          Sat — Mon · 10:00 – 16:00
+          <span data-hours="brunch">Sat — Mon · 10:00 – 16:00</span>
         </div>
         <a class="hero-cta" href="https://widget.thefork.com/8491f86c-254a-40ed-b561-c9dd1dbabe26" target="_blank" rel="noopener">
           Reserve a table <span class="arr">→</span>
@@ -1023,8 +1023,8 @@
     </div>
     <div class="footer-block">
       <h4>Hours</h4>
-      <p>Dinner · Wed–Mon<br>19:00 – 23:00</p>
-      <p>Brunch · Sat–Mon<br>10:00 – 16:00</p>
+      <p>Dinner<br><span data-hours="dinner">Wed — Mon · 19:00 – 23:00</span></p>
+      <p>Brunch<br><span data-hours="brunch">Sat — Mon · 10:00 – 16:00</span></p>
     </div>
     <div class="footer-block">
       <h4>Contact</h4>
@@ -1082,6 +1082,13 @@
     }
   }
 
+  function renderHours(hours){
+    if (!hours) return;
+    document.querySelectorAll('[data-hours]').forEach(el => {
+      const key = el.getAttribute('data-hours');
+      if (hours[key]) el.textContent = hours[key];
+    });
+  }
   async function loadSite(){
     try {
       const resp = await fetch('data/site.json', { cache: 'no-store' });
@@ -1089,6 +1096,7 @@
       const data = await resp.json();
       window.SITE = data;
       renderMenu(data.menu);
+      renderHours(data.hours);
     } catch (err){
       console.error('Could not load site data:', err);
       for (const tab of ['dinner','brunch']){
