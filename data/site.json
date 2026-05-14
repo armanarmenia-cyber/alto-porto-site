@@ -141,14 +141,9 @@
           {
             "name": "miso scramble: crispy nori, brioche",
             "price": "10"
-          }
-        ]
-      },
-      {
-        "title": "morning eggs with cured salmon, avocado, bread & cream cheese",
-        "items": [
+          },
           {
-            "name": "(fried, poached, scrambled or omelette)",
+            "name": "morning eggs with cured salmon, avocado, bread & cream cheese (fried, poached, scrambled or omelette)",
             "price": "14"
           }
         ]
