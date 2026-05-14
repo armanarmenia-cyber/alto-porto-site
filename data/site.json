@@ -27,15 +27,15 @@
             "price": "13"
           },
           {
-            "name": "burrata salad",
+            "name": "burrata salad with seasonal fruits",
             "price": "13"
           },
           {
-            "name": "seabass crudo with kiwi & béarnaise",
+            "name": "seabass crudo with kiwi & béarnaise sauce",
             "price": "13"
           },
           {
-            "name": "tuna tartare with avocado cream & ponzu",
+            "name": "tuna tartare with avocado cream & ponzu sauce",
             "price": "13"
           },
           {
@@ -53,11 +53,11 @@
         "title": "to continue",
         "items": [
           {
-            "name": "quinoa & mushroom parcel, carrot purée",
+            "name": "savoy stuffed with quinoa, mushroom, carrot purée",
             "price": "16"
           },
           {
-            "name": "roast chicken with demi-glace & vegetables",
+            "name": "chicken with demi-glace & vegetables",
             "price": "20"
           },
           {
@@ -95,16 +95,20 @@
             "price": "8"
           },
           {
-            "name": "nama chocolate with olive oil & maldon",
+            "name": "chantilly with strawberry, merengue & raspberry dust",
             "price": "8"
           },
           {
-            "name": "raspberry & basil mochi",
-            "price": "5"
+            "name": "japanese artisan chocolate with olive oil & maldon salt",
+            "price": "8"
           },
           {
-            "name": "bubble mochi with melon",
-            "price": "5"
+            "name": "handmade mochi raspberry & basil",
+            "price": "6"
+          },
+          {
+            "name": "handmade mochi with pineapple & citrus spice",
+            "price": "6"
           }
         ],
         "chapter": "iv."
@@ -115,86 +119,95 @@
         "title": "eggs & signatures",
         "items": [
           {
-            "name": "benedict dranniki",
+            "name": "benedict: poached eggs, potato pancakes, cured salmon, hollandaise",
             "price": "14"
           },
           {
-            "name": "shrimp scramble bagel",
+            "name": "prawn bagel: scrambled eggs, prawns, singaporean sauce",
             "price": "13"
           },
           {
-            "name": "shakshuka",
+            "name": "shakshuka: mediterranean spices",
             "price": "12"
           },
           {
-            "name": "eggs of choice",
+            "name": "the egg: fried egg with cured salmon & green herb sauce",
+            "price": "12"
+          },
+          {
+            "name": "dashi omelette: stracciatella, chorizo oil",
+            "price": "10"
+          },
+          {
+            "name": "miso scramble: crispy nori, brioche",
             "price": "10"
           }
         ]
       },
       {
-        "title": "small & bigger",
+        "title": "morning eggs with cured salmon, avocado, bread & cream cheese",
         "items": [
           {
-            "name": "bread & house butter",
+            "name": "(fried, poached, scrambled or omelette)",
+            "price": "14"
+          }
+        ]
+      },
+      {
+        "title": "toasts and plates",
+        "items": [
+          {
+            "name": "whipped butter & bread",
             "price": "5"
           },
           {
-            "name": "seasonal green salad",
-            "price": "10"
-          },
-          {
-            "name": "burrata salad",
+            "name": "salmon toast: fried capers, avocado-wasabi cream",
             "price": "12"
           },
           {
-            "name": "japanese onion soup",
-            "price": "10"
+            "name": "tartare: beef, anchovy, green apple, parmesan, brioche",
+            "price": "13"
           },
           {
-            "name": "salmon toast",
-            "price": "12"
+            "name": "veal crêpes: braised veal, mushrooms, coffee infused demi-glace",
+            "price": "14"
           },
           {
-            "name": "roast beef sando",
-            "price": "12"
+            "name": "saracenotto: buckwheat, parmesan mousse, jamón, egg yolk",
+            "price": "15"
           },
           {
-            "name": "cauliflower with quinoa & hazelnut",
+            "name": "savoy cabbage: stuffed with quinoa, mushroom",
             "price": "16"
           },
           {
-            "name": "seafood risotto",
-            "price": "16"
+            "name": "chicken with roasted vegetables, demi-glace",
+            "price": "20"
           },
           {
-            "name": "chicken teriyaki with sweet potato",
-            "price": "19"
-          },
-          {
-            "name": "orzo with scallops",
-            "price": "21"
-          },
-          {
-            "name": "seabass with beurre blanc, broccolini & mashed potato",
-            "price": "22"
+            "name": "seabass: broccolini, mashed potato, beurre blanc sauce",
+            "price": "23"
           }
         ]
       },
       {
-        "title": "sweet",
+        "title": "sweets",
         "items": [
           {
             "name": "basque cheesecake",
             "price": "8"
           },
           {
-            "name": "syrniki — cottage cheese pancakes",
+            "name": "grilled peach with stracciatella & prosciutto",
+            "price": "11"
+          },
+          {
+            "name": "cottage cheese bites with sour cream & strawberry confit",
             "price": "10"
           },
           {
-            "name": "seasonal french toast",
-            "price": "10"
+            "name": "chantilly: whipped cream, strawberry, merengue & raspberry dust",
+            "price": "8"
           }
         ]
       }
