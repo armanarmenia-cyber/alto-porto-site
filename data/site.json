@@ -23,27 +23,27 @@
             "price": "11"
           },
           {
+            "name": "local sea bass crudo with kiwi & béarnaise sauce",
+            "price": "13"
+          },
+          {
             "name": "stracciatella with beetroot, blackcurrant & basil",
             "price": "13"
           },
           {
-            "name": "burrata salad with seasonal fruits",
-            "price": "13"
-          },
-          {
-            "name": "seabass crudo with kiwi & béarnaise sauce",
-            "price": "13"
-          },
-          {
-            "name": "tuna tartare with avocado cream & ponzu sauce",
-            "price": "13"
-          },
-          {
-            "name": "beef tartare with enoki & bonito flakes",
+            "name": "burrata salad with seasonal fruit",
             "price": "14"
           },
           {
-            "name": "shrimp with mango in wasabi mayo",
+            "name": "azorean tuna tartare with avocado cream & ponzu sauce",
+            "price": "15"
+          },
+          {
+            "name": "beef tartare with crispy enoki & bonito flakes",
+            "price": "15"
+          },
+          {
+            "name": "shrimp with avocado, mango & wasabi mayo",
             "price": "15"
           }
         ],
@@ -53,32 +53,32 @@
         "title": "to continue",
         "items": [
           {
-            "name": "savoy stuffed with quinoa, mushroom, carrot purée",
+            "name": "savoy stuffed with quinoa & mushrooms, carrot purée",
             "price": "16"
           },
           {
-            "name": "chicken with demi-glace & vegetables",
+            "name": "chicken with green pea purée, mint & wild mushrooms",
             "price": "20"
           },
           {
-            "name": "creamy orzo with handpicked scallops",
-            "price": "23"
-          },
-          {
-            "name": "seabass with broccolini & potato purée à la beurre blanc",
-            "price": "23"
-          },
-          {
-            "name": "octopus with roasted potatoes, peppers & romesco",
+            "name": "handpicked scallops with creamy orzo",
             "price": "24"
+          },
+          {
+            "name": "local sea bass with broccolini, potato purée & beurre blanc",
+            "price": "25"
+          },
+          {
+            "name": "octopus with roasted potatoes, peppers, romesco & pesto",
+            "price": "25"
           },
           {
             "name": "iberian pork with pearl pasta, pesto & pickled fig",
-            "price": "24"
+            "price": "25"
           },
           {
-            "name": "ribeye steak with tagliata of leek & spinach",
-            "price": "27"
+            "name": "ribeye steak with roasted leek, spinach & asian demi-glace",
+            "price": "29"
           }
         ],
         "chapter": "iii."
@@ -88,14 +88,14 @@
         "items": [
           {
             "name": "basque cheesecake",
-            "price": "8"
+            "price": "9"
           },
           {
             "name": "baba au porto",
             "price": "8"
           },
           {
-            "name": "chantilly with strawberry, merengue & raspberry dust",
+            "name": "chantilly with seasonal fruit, meringue & raspberry dust",
             "price": "8"
           },
           {
@@ -103,7 +103,7 @@
             "price": "8"
           },
           {
-            "name": "handmade mochi raspberry & basil",
+            "name": "handmade mochi with raspberry & basil",
             "price": "6"
           },
           {
