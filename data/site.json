@@ -5,7 +5,7 @@
         "title": "to nibble",
         "items": [
           {
-            "name": "bread & homemade nori butter",
+            "name": "bread & seasonal whipped butter",
             "price": "5"
           },
           {
@@ -19,15 +19,11 @@
         "title": "to start",
         "items": [
           {
-            "name": "roasted peppers with anchovies & cream cheese",
+            "name": "roasted peppers, ajoblanco-based sauce, fig & aged sheep’s cheese",
             "price": "11"
           },
           {
-            "name": "local sea bass crudo with kiwi & béarnaise sauce",
-            "price": "13"
-          },
-          {
-            "name": "stracciatella with beetroot, blackcurrant & basil",
+            "name": "local sea bass crudo, tomato salsa & smoked tomato sauce",
             "price": "13"
           },
           {
@@ -35,7 +31,7 @@
             "price": "14"
           },
           {
-            "name": "azorean tuna tartare with avocado cream & ponzu sauce",
+            "name": "tuna tataki, watermelon, celery-infused dashi & preserved lemon",
             "price": "15"
           },
           {
@@ -43,7 +39,7 @@
             "price": "15"
           },
           {
-            "name": "shrimp with avocado, mango & wasabi mayo",
+            "name": "shrimp with avocado, mango & wasabi cream",
             "price": "15"
           }
         ],
@@ -53,15 +49,15 @@
         "title": "to continue",
         "items": [
           {
-            "name": "savoy stuffed with quinoa & mushrooms, carrot purée",
-            "price": "16"
+            "name": "roasted sweetheart cabbage, tofu cream, feta & sesame",
+            "price": "18"
           },
           {
             "name": "chicken with green pea purée, mint & wild mushrooms",
             "price": "20"
           },
           {
-            "name": "handpicked scallops with creamy orzo",
+            "name": "hand-harvested scallops with creamy orzo",
             "price": "24"
           },
           {
@@ -69,11 +65,11 @@
             "price": "25"
           },
           {
-            "name": "octopus with roasted potatoes, peppers, romesco & pesto",
+            "name": "octopus, super bock demi-glace, sweet potato & grapefruit",
             "price": "25"
           },
           {
-            "name": "iberian pork with pearl pasta, pesto & pickled fig",
+            "name": "iberian pork with ptitim, pesto & pickled fig",
             "price": "25"
           },
           {
@@ -91,23 +87,19 @@
             "price": "9"
           },
           {
+            "name": "vegan carrot cake with coconut cream & miso caramel",
+            "price": "9"
+          },
+          {
             "name": "baba au porto",
             "price": "8"
           },
           {
-            "name": "chantilly with seasonal fruit, meringue & raspberry dust",
-            "price": "8"
-          },
-          {
-            "name": "japanese artisan chocolate with olive oil & maldon salt",
+            "name": "japanese artisanal chocolate with olive oil & maldon salt",
             "price": "8"
           },
           {
             "name": "handmade mochi with raspberry & basil",
-            "price": "6"
-          },
-          {
-            "name": "handmade mochi with pineapple & citrus spice",
             "price": "6"
           }
         ],
@@ -152,7 +144,7 @@
         "title": "toasts and plates",
         "items": [
           {
-            "name": "whipped butter & bread",
+            "name": "seasonal whipped butter & bread",
             "price": "5"
           },
           {
@@ -172,11 +164,11 @@
             "price": "15"
           },
           {
-            "name": "savoy cabbage: stuffed with quinoa, mushroom",
-            "price": "16"
+            "name": "roasted sweetheart cabbage, tofu cream, feta & sesame",
+            "price": "18"
           },
           {
-            "name": "chicken with roasted vegetables, demi-glace",
+            "name": "chicken with green pea purée, mint & wild mushrooms",
             "price": "20"
           },
           {
@@ -193,16 +185,16 @@
             "price": "8"
           },
           {
-            "name": "grilled peach with stracciatella & prosciutto",
-            "price": "11"
+            "name": "vegan carrot cake with coconut cream & miso caramel",
+            "price": "9"
           },
           {
             "name": "cottage cheese bites with sour cream & strawberry confit",
             "price": "10"
           },
           {
-            "name": "chantilly with seasonal fruit, meringue & raspberry dust",
-            "price": "8"
+            "name": "grilled peach with stracciatella & prosciutto",
+            "price": "11"
           }
         ]
       }
