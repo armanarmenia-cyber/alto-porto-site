@@ -24,27 +24,32 @@
 <meta name="twitter:title" content="alto porto" />
 <meta name="twitter:description" content="The restaurant of Porto. Brunch &amp; dinners on Cedofeita 333." />
 
-<!-- Structured data — Restaurant schema for Google -->
-<script type="application/ld+json">
+<!-- Structured data — Restaurant schema (+ Menu + multiple actions). Agents read this. -->
+<script type="application/ld+json" id="ldRestaurant">
 {
   "@context": "https://schema.org",
   "@type": "Restaurant",
   "@id": "https://altoporto.pt/#restaurant",
   "name": "alto porto",
-  "alternateName": "Alto",
+  "alternateName": ["Alto", "ALTO Porto", "alto"],
   "description": "A refined brunch and dinner destination in the heart of Porto. Contemporary European cuisine, Asian techniques, Portuguese ingredients.",
   "url": "https://altoporto.pt/",
   "telephone": "+351920112892",
   "email": "info@altoporto.pt",
-  "image": "https://altoporto.pt/og-image.jpg",
+  "image": ["https://altoporto.pt/og-image.jpg", "https://altoporto.pt/photos/01.jpg", "https://altoporto.pt/photos/02.jpg"],
   "priceRange": "€€€",
-  "servesCuisine": ["European", "Portuguese", "Asian-influenced"],
+  "currenciesAccepted": "EUR",
+  "paymentAccepted": ["Cash", "Credit Card"],
+  "servesCuisine": ["European", "Portuguese", "Asian-influenced", "Modern European", "Neo-bistrot"],
   "acceptsReservations": "True",
+  "smokingAllowed": false,
+  "petsAllowed": true,
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Rua de Cedofeita, 333",
     "postalCode": "4050-194",
     "addressLocality": "Porto",
+    "addressRegion": "Porto",
     "addressCountry": "PT"
   },
   "geo": {
@@ -52,31 +57,44 @@
     "latitude": "41.1539",
     "longitude": "-8.6189"
   },
+  "hasMap": "https://goo.gl/maps/tCB7nREtAGYkpvH79",
   "openingHoursSpecification": [
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Wednesday","Thursday","Friday","Saturday","Sunday","Monday"],
-      "opens": "19:00",
-      "closes": "23:00",
-      "name": "Dinner"
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Saturday","Sunday","Monday"],
-      "opens": "10:00",
-      "closes": "16:00",
-      "name": "Brunch"
-    }
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Wednesday","Thursday","Friday","Saturday","Sunday","Monday"], "opens": "19:00", "closes": "23:00", "name": "Dinner" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday","Sunday","Monday"], "opens": "10:00", "closes": "16:00", "name": "Brunch" }
   ],
   "sameAs": [
-    "https://www.instagram.com/alto.porto/"
+    "https://www.instagram.com/alto.porto/",
+    "https://www.thefork.com/restaurant/alto-porto-r738412",
+    "https://g.page/altoporto"
   ],
-  "potentialAction": {
-    "@type": "ReserveAction",
-    "target": "https://widget.thefork.com/8491f86c-254a-40ed-b561-c9dd1dbabe26",
-    "name": "Reserve a table"
-  }
+  "potentialAction": [
+    {
+      "@type": "ReserveAction",
+      "name": "Reserve a table online via TheFork",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://widget.thefork.com/8491f86c-254a-40ed-b561-c9dd1dbabe26",
+        "inLanguage": ["en", "pt"],
+        "actionPlatform": ["http://schema.org/DesktopWebPlatform", "http://schema.org/MobileWebPlatform"]
+      },
+      "result": { "@type": "FoodEstablishmentReservation", "name": "Table reservation at alto porto" }
+    },
+    {
+      "@type": "ReserveAction",
+      "name": "Reserve a table by phone",
+      "target": "tel:+351920112892"
+    },
+    {
+      "@type": "CommunicateAction",
+      "name": "Contact by email",
+      "target": "mailto:info@altoporto.pt"
+    }
+  ]
 }
+</script>
+<!-- Menu schema — injected statically with current snapshot; JS below also re-injects live from data/site.json -->
+<script type="application/ld+json" id="ldMenu">
+{"@context":"https://schema.org","@type":"Menu","@id":"https://altoporto.pt/#menu","name":"alto porto menu","inLanguage":"en","hasMenuSection":[]}
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1089,6 +1107,37 @@
       if (hours[key]) el.textContent = hours[key];
     });
   }
+
+  // Inject live Menu schema so AI agents and crawlers see current menu items + prices
+  function injectMenuSchema(menu){
+    if (!menu) return;
+    const sections = [];
+    for (const [sectionName, groups] of Object.entries(menu)){
+      for (const g of groups){
+        const items = (g.items || []).map(it => ({
+          "@type": "MenuItem",
+          "name": it.name,
+          "offers": { "@type": "Offer", "price": String(it.price).replace(',', '.'), "priceCurrency": "EUR" }
+        }));
+        sections.push({
+          "@type": "MenuSection",
+          "name": `${sectionName[0].toUpperCase()}${sectionName.slice(1)} · ${g.title}`,
+          "hasMenuItem": items
+        });
+      }
+    }
+    const el = document.getElementById('ldMenu');
+    if (el){
+      el.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Menu",
+        "@id": "https://altoporto.pt/#menu",
+        "name": "alto porto menu",
+        "inLanguage": "en",
+        "hasMenuSection": sections
+      });
+    }
+  }
   async function loadSite(){
     try {
       const resp = await fetch('data/site.json', { cache: 'no-store' });
@@ -1097,6 +1146,7 @@
       window.SITE = data;
       renderMenu(data.menu);
       renderHours(data.hours);
+      injectMenuSchema(data.menu);
     } catch (err){
       console.error('Could not load site data:', err);
       for (const tab of ['dinner','brunch']){

@@ -1,0 +1,108 @@
+# alto porto
+
+> A refined brunch and dinner destination in the heart of Porto. New Classic — contemporary European cuisine with Asian techniques and ~90% Portuguese ingredients.
+
+## Basics
+
+- Name: alto porto
+- Address: Rua de Cedofeita, 333 — 4050-194 Porto, Portugal
+- Phone: +351 920 112 892
+- Email: info@altoporto.pt
+- Instagram: @alto.porto — https://www.instagram.com/alto.porto/
+- Google Maps: https://goo.gl/maps/tCB7nREtAGYkpvH79
+- Website: https://altoporto.pt/
+- Online reservations: https://widget.thefork.com/8491f86c-254a-40ed-b561-c9dd1dbabe26
+- Price range: €€€ (dinner avg ~45€, brunch avg ~25€)
+- Currency: EUR
+- Cuisine: European, Portuguese, Asian-influenced
+- Dog-friendly: yes
+- Reservations: recommended
+- Chef: Igor Plakhin
+
+## Hours
+
+- Dinner: Daily · 19:00 – 23:00
+- Brunch: Sat - Sun · 10:00 – 16:00
+
+## How to book
+
+1. Online — TheFork widget: https://widget.thefork.com/8491f86c-254a-40ed-b561-c9dd1dbabe26
+2. By phone: +351 920 112 892
+3. By email: info@altoporto.pt (slower reply)
+
+## Menu — dinner
+
+### to nibble (i.)
+
+- bread & homemade nori butter — 5€
+- baby carrots with cashew cream — 8€
+
+### to start (ii.)
+
+- roasted peppers with anchovies & cream cheese — 11€
+- stracciatella with beetroot, blackcurrant & basil — 13€
+- burrata salad — 13€
+- seabass crudo with kiwi & béarnaise — 13€
+- tuna tartare with avocado cream & ponzu — 13€
+- beef tartare with enoki & bonito flakes — 14€
+- shrimp with mango in wasabi mayo — 15€
+
+### to continue (iii.)
+
+- quinoa & mushroom parcel, carrot purée — 16€
+- roast chicken with demi-glace & vegetables — 20€
+- creamy orzo with handpicked scallops — 23€
+- seabass with broccolini & potato purée à la beurre blanc — 23€
+- octopus with roasted potatoes, peppers & romesco — 24€
+- iberian pork with pearl pasta, pesto & pickled fig — 24€
+- ribeye steak with tagliata of leek & spinach — 27€
+
+### to finish (iv.)
+
+- basque cheesecake — 8€
+- baba au porto — 8€
+- nama chocolate with olive oil & maldon — 8€
+- raspberry & basil mochi — 5€
+- bubble mochi with melon — 5€
+
+## Menu — weekend brunch
+
+### eggs & signatures
+
+- benedict dranniki — 14€
+- shrimp scramble bagel — 13€
+- shakshuka — 12€
+- eggs of choice — 10€
+
+### small & bigger
+
+- bread & house butter — 5€
+- seasonal green salad — 10€
+- burrata salad — 12€
+- japanese onion soup — 10€
+- salmon toast — 12€
+- roast beef sando — 12€
+- cauliflower with quinoa & hazelnut — 16€
+- seafood risotto — 16€
+- chicken teriyaki with sweet potato — 19€
+- orzo with scallops — 21€
+- seabass with beurre blanc, broccolini & mashed potato — 22€
+
+### sweet
+
+- basque cheesecake — 8€
+- syrniki — cottage cheese pancakes — 10€
+- seasonal french toast — 10€
+
+## Wine
+
+Sommelier-curated list — Portuguese estates, careful pours, things you won't find on the shelf.
+
+## About
+
+alto porto is a contemporary restaurant in Porto's Cedofeita neighbourhood, serving brunch and dinner. Chef Igor Plakhin cooks with Portuguese ingredients first, then borrows freely from the world — a brush of bonito, a whisper of miso, the precision of a French sauce. The menu is divided into four chapters: to nibble, to start, to continue, to finish. Simplicity turned into finesse.
+
+## Machine-readable data
+
+- JSON site data: https://altoporto.pt/data/site.json
+- Full Restaurant + Menu schema (JSON-LD) is embedded in the homepage HTML <head>.

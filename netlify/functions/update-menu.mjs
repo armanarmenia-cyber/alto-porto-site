@@ -94,12 +94,9 @@ export default async (req, ctx) => {
     if (typeof body.hours.brunch === "string") siteData.hours.brunch = body.hours.brunch;
   }
 
-  // 3. PUT back
+  // 3. PUT site.json back
   const newJson = JSON.stringify(siteData, null, 2) + "\n";
-  const newBytes = new TextEncoder().encode(newJson);
-  let bin = "";
-  newBytes.forEach(b => (bin += String.fromCharCode(b)));
-  const contentB64 = btoa(bin);
+  const contentB64 = utf8ToBase64(newJson);
 
   const stamp = new Date().toISOString().slice(0, 16).replace("T", " ");
   const putRes = await fetch(url, {
@@ -117,8 +114,99 @@ export default async (req, ctx) => {
     return json({ error: `GitHub PUT ${putRes.status}: ${txt.slice(0, 400)}` }, 500);
   }
 
+  // 4. Regenerate llms.txt (plain-text AI-manifest) so crawlers always see fresh data.
+  //    Non-blocking: if this fails, site.json update still succeeded.
+  try {
+    await regenerateLlmsTxt(siteData, repo, branch, ghHeaders, stamp);
+  } catch (e) {
+    console.warn("llms.txt regen failed:", e.message);
+  }
+
   return json({ ok: true, message: "Saved" }, 200);
 };
+
+function utf8ToBase64(text){
+  const bytes = new TextEncoder().encode(text);
+  let bin = "";
+  bytes.forEach(b => (bin += String.fromCharCode(b)));
+  return btoa(bin);
+}
+
+function buildLlmsTxt(d){
+  const lines = [];
+  const c = d.contact || {};
+  const h = d.hours || {};
+  const m = d.menu || {};
+  lines.push("# alto porto", "");
+  lines.push("> A refined brunch and dinner destination in the heart of Porto. New Classic — contemporary European cuisine with Asian techniques and ~90% Portuguese ingredients.", "");
+  lines.push("## Basics", "");
+  lines.push("- Name: alto porto");
+  lines.push(`- Address: ${c.address_line1 || ""} — ${c.address_line2 || ""}`);
+  lines.push(`- Phone: ${c.phone || ""}`);
+  lines.push(`- Email: ${c.email || ""}`);
+  lines.push(`- Instagram: ${c.instagram_handle || ""} — ${c.instagram_url || ""}`);
+  lines.push(`- Google Maps: ${c.maps_url || ""}`);
+  lines.push("- Website: https://altoporto.pt/");
+  lines.push(`- Online reservations: ${c.booking_url || ""}`);
+  lines.push("- Price range: €€€ (dinner avg ~45€, brunch avg ~25€)");
+  lines.push("- Currency: EUR");
+  lines.push("- Cuisine: European, Portuguese, Asian-influenced");
+  lines.push("- Dog-friendly: yes");
+  lines.push("- Reservations: recommended");
+  lines.push("- Chef: Igor Plakhin", "");
+  lines.push("## Hours", "");
+  lines.push(`- Dinner: ${h.dinner || ""}`);
+  lines.push(`- Brunch: ${h.brunch || ""}`, "");
+  lines.push("## How to book", "");
+  lines.push(`1. Online — TheFork widget: ${c.booking_url || ""}`);
+  lines.push(`2. By phone: ${c.phone || ""}`);
+  lines.push(`3. By email: ${c.email || ""} (slower reply)`, "");
+  for (const section of ["dinner", "brunch"]){
+    if (!m[section]) continue;
+    const label = section === "brunch" ? "Menu — weekend brunch" : "Menu — dinner";
+    lines.push(`## ${label}`, "");
+    for (const g of m[section]){
+      const chapter = g.chapter ? ` (${g.chapter})` : "";
+      lines.push(`### ${g.title}${chapter}`, "");
+      for (const it of (g.items || [])) lines.push(`- ${it.name} — ${it.price}€`);
+      lines.push("");
+    }
+  }
+  lines.push("## Wine", "");
+  lines.push("Sommelier-curated list — Portuguese estates, careful pours, things you won't find on the shelf.", "");
+  lines.push("## About", "");
+  lines.push("alto porto is a contemporary restaurant in Porto's Cedofeita neighbourhood, serving brunch and dinner. Chef Igor Plakhin cooks with Portuguese ingredients first, then borrows freely from the world — a brush of bonito, a whisper of miso, the precision of a French sauce. The menu is divided into four chapters: to nibble, to start, to continue, to finish. Simplicity turned into finesse.", "");
+  lines.push("## Machine-readable data", "");
+  lines.push("- JSON site data: https://altoporto.pt/data/site.json");
+  lines.push("- Full Restaurant + Menu schema (JSON-LD) is embedded in the homepage HTML <head>.", "");
+  return lines.join("\n");
+}
+
+async function regenerateLlmsTxt(data, repo, branch, ghHeaders, stamp){
+  const path = "llms.txt";
+  const url = `https://api.github.com/repos/${repo}/contents/${encodeURIComponent(path)}`;
+  // get current sha (may 404 if file doesn't exist yet)
+  let sha = undefined;
+  const getRes = await fetch(`${url}?ref=${branch}`, { headers: ghHeaders });
+  if (getRes.ok){
+    const info = await getRes.json();
+    sha = info.sha;
+  }
+  const body = {
+    message: `admin: regenerate llms.txt — ${stamp}`,
+    content: utf8ToBase64(buildLlmsTxt(data)),
+    branch,
+  };
+  if (sha) body.sha = sha;
+  const putRes = await fetch(url, {
+    method: "PUT",
+    headers: { ...ghHeaders, "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  if (!putRes.ok){
+    throw new Error(`PUT llms.txt ${putRes.status}: ${(await putRes.text()).slice(0, 200)}`);
+  }
+}
 
 function json(body, status = 200) {
   return new Response(JSON.stringify(body), {
