@@ -724,6 +724,10 @@
     padding:110px 40px;
   }
   .insta-wrap{ max-width:var(--max); margin:0 auto }
+  /* Feed fallback: keep the iframe invisible until it reports its height,
+     and drop the whole block if wp.altoporto.pt does not answer. */
+  .insta:not(.ig-ok) .insta-iframe{ visibility:hidden }
+  .insta.ig-off{ display:none }
   .insta-head{
     display:flex; justify-content:space-between; align-items:flex-end;
     margin-bottom:56px; flex-wrap:wrap; gap:18px;
@@ -1034,6 +1038,33 @@
         var frame = document.getElementById('instaIframe');
         if (frame) frame.style.height = h + 'px';
       });
+    </script>
+    <script>
+      // Fallback: if the feed never reports its height (wp.altoporto.pt down),
+      // hide the "lately" block instead of showing a broken frame.
+      (function(){
+        var sec = document.querySelector('.insta');
+        var frame = document.getElementById('instaIframe');
+        if (!sec || !frame) return;
+        var ok = false, timer = null;
+        function fail(){ if (!ok) sec.classList.add('ig-off'); }
+        window.addEventListener('message', function(e){
+          if (e.origin !== 'https://wp.altoporto.pt') return;
+          if (!e.data || e.data.type !== 'alto-ig-height') return;
+          ok = true; clearTimeout(timer);
+          sec.classList.remove('ig-off'); sec.classList.add('ig-ok');
+        });
+        frame.addEventListener('load', function(){
+          clearTimeout(timer); timer = setTimeout(fail, 4000);
+        });
+        if ('IntersectionObserver' in window){
+          new IntersectionObserver(function(entries, obs){
+            if (!entries[0].isIntersecting) return;
+            obs.disconnect();
+            setTimeout(function(){ if (!ok && timer === null) fail(); }, 10000);
+          }, { rootMargin:'400px' }).observe(sec);
+        }
+      })();
     </script>
   </div>
 </section>
