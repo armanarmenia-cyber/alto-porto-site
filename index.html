@@ -47,7 +47,7 @@
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Rua de Cedofeita, 333",
-    "postalCode": "4050-194",
+    "postalCode": "4050-181",
     "addressLocality": "Porto",
     "addressRegion": "Porto",
     "addressCountry": "PT"
@@ -59,12 +59,12 @@
   },
   "hasMap": "https://goo.gl/maps/tCB7nREtAGYkpvH79",
   "openingHoursSpecification": [
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Wednesday","Thursday","Friday","Saturday","Sunday","Monday"], "opens": "19:00", "closes": "23:00", "name": "Dinner" },
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday","Sunday","Monday"], "opens": "10:00", "closes": "16:00", "name": "Brunch" }
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "18:30", "closes": "23:00", "name": "Dinner" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday","Sunday"], "opens": "10:00", "closes": "16:00", "name": "Brunch" }
   ],
   "sameAs": [
     "https://www.instagram.com/alto.porto/",
-    "https://www.thefork.com/restaurant/alto-porto-r738412",
+    "https://www.thefork.pt/restaurante/alto-porto-r801599",
     "https://g.page/altoporto"
   ],
   "potentialAction": [
@@ -640,6 +640,15 @@
   .wine-note p em{
     color:var(--wine);
   }
+  .wine-link{
+    display:inline-block; margin-top:22px;
+    font-size:11px; letter-spacing:.24em; text-transform:uppercase;
+    color:var(--ink); border-bottom:1px solid var(--gold); padding-bottom:4px;
+    transition:color .3s var(--ease), border-color .3s var(--ease);
+  }
+  .wine-link:hover{ color:var(--wine); border-color:var(--wine) }
+  .footer-block a.xmas-link{ color:var(--gold-soft) !important; margin-top:10px }
+  .footer-block a.xmas-link:hover{ color:var(--cream) !important }
 
   /* ---------------- Gallery ---------------- */
   .gallery{ padding:60px 40px 130px; max-width:var(--max); margin:0 auto }
@@ -903,11 +912,11 @@
       <div class="hero-meta">
         <div class="hero-meta-block">
           <strong>Dinner</strong>
-          <span data-hours="dinner">Wed — Mon · 19:00 – 23:00</span>
+          <span data-hours="dinner">Daily · 18:30 to 23:00</span>
         </div>
         <div class="hero-meta-block">
           <strong>Weekend Brunch</strong>
-          <span data-hours="brunch">Sat — Mon · 10:00 – 16:00</span>
+          <span data-hours="brunch">Sat &amp; Sun · 10:00 to 16:00</span>
         </div>
         <a class="hero-cta" href="https://widget.thefork.com/8491f86c-254a-40ed-b561-c9dd1dbabe26" target="_blank" rel="noopener">
           Reserve a table <span class="arr">→</span>
@@ -924,7 +933,7 @@
     alto is about <em>simplicity</em> turned into <em>finesse</em> — each dish tells a story of local products, Asian techniques, and our chef's imagination.
   </h2>
   <p class="statement-sub reveal">
-    The menu is divided into four chapters — <em>to nibble · to start · to continue · to finish</em> — so you can relax and enjoy the experience.
+    The menu is divided into four chapters — <em>to nibble · to start · to follow · to finish</em> — so you can relax and enjoy the experience.
   </p>
 </section>
 
@@ -956,6 +965,7 @@
   <p class="reveal">
     A <em>sommelier-curated</em> wine list — Portuguese estates, careful pours, things you won't find on the shelf.
   </p>
+  <a class="wine-link reveal" href="/wine-list.pdf" target="_blank" rel="noopener">View wine list (PDF)</a>
 </section>
 
 <!-- GALLERY -->
@@ -1037,12 +1047,13 @@
     </div>
     <div class="footer-block">
       <h4>Visit</h4>
-      <a href="https://goo.gl/maps/tCB7nREtAGYkpvH79" target="_blank" rel="noopener">Rua de Cedofeita, 333<br>4050-194 Porto</a>
+      <a href="https://goo.gl/maps/tCB7nREtAGYkpvH79" target="_blank" rel="noopener">Rua de Cedofeita, 333<br>4050-181 Porto</a>
+      <a href="/christmas/" class="xmas-link" data-hide-after="2026-12-26T00:00:00Z">Christmas dinner · 24 &amp; 25 December</a>
     </div>
     <div class="footer-block">
       <h4>Hours</h4>
-      <p>Dinner<br><span data-hours="dinner">Wed — Mon · 19:00 – 23:00</span></p>
-      <p>Brunch<br><span data-hours="brunch">Sat — Mon · 10:00 – 16:00</span></p>
+      <p>Dinner<br><span data-hours="dinner">Daily · 18:30 to 23:00</span></p>
+      <p>Brunch<br><span data-hours="brunch">Sat &amp; Sun · 10:00 to 16:00</span></p>
     </div>
     <div class="footer-block">
       <h4>Contact</h4>
@@ -1156,6 +1167,11 @@
     }
   }
   loadSite();
+
+  // --- Temporary links (e.g. Christmas): hide after the date in data-hide-after ---
+  document.querySelectorAll('[data-hide-after]').forEach(el => {
+    if (Date.now() >= Date.parse(el.getAttribute('data-hide-after'))) el.remove();
+  });
 
   // --- Loader off ---
   window.addEventListener('load', () => {

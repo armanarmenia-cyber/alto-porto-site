@@ -19,7 +19,7 @@
         "title": "to start",
         "items": [
           {
-            "name": "roasted peppers, ajoblanco-based sauce, fig & aged sheep’s cheese",
+            "name": "roasted peppers, ajoblanco, fig & aged sheep’s cheese",
             "price": "11"
           },
           {
@@ -31,7 +31,7 @@
             "price": "14"
           },
           {
-            "name": "tuna tataki, watermelon, celery-infused dashi & preserved lemon",
+            "name": "tuna tataki, watermelon, celery dashi & preserved lemon",
             "price": "15"
           },
           {
@@ -46,7 +46,7 @@
         "chapter": "ii."
       },
       {
-        "title": "to continue",
+        "title": "to follow",
         "items": [
           {
             "name": "roasted sweetheart cabbage, tofu cream, feta & sesame",
@@ -87,20 +87,20 @@
             "price": "9"
           },
           {
-            "name": "vegan carrot cake with coconut cream & miso caramel",
+            "name": "carrot cake with coconut cream & miso caramel",
             "price": "9"
           },
           {
-            "name": "baba au porto",
+            "name": "pavlova with seasonal fruit & strawberry salt",
+            "price": "8"
+          },
+          {
+            "name": "port baba",
             "price": "8"
           },
           {
             "name": "japanese artisanal chocolate with olive oil & maldon salt",
-            "price": "8"
-          },
-          {
-            "name": "handmade mochi with raspberry & basil",
-            "price": "6"
+            "price": "5"
           }
         ],
         "chapter": "iv."
@@ -127,7 +127,7 @@
             "price": "12"
           },
           {
-            "name": "dashi omelette: stracciatella, chorizo oil",
+            "name": "dashi omelette: french-style, stracciatella, chorizo oil",
             "price": "10"
           },
           {
@@ -135,13 +135,13 @@
             "price": "10"
           },
           {
-            "name": "morning eggs with cured salmon, avocado, bread & cream cheese (fried, poached, scrambled or omelette)",
+            "name": "morning eggs with cured salmon, avocado, bread & citrus cream cheese (fried, poached, scrambled or omelette)",
             "price": "14"
           }
         ]
       },
       {
-        "title": "toasts and plates",
+        "title": "toasts & plates",
         "items": [
           {
             "name": "seasonal whipped butter & bread",
@@ -156,24 +156,29 @@
             "price": "13"
           },
           {
-            "name": "veal crêpes: braised veal, mushrooms, coffee infused demi-glace",
+            "name": "veal crêpes: braised veal, mushrooms, coffee-infused demi-glace",
             "price": "14"
-          },
+          }
+        ]
+      },
+      {
+        "title": "lunch",
+        "items": [
           {
             "name": "saracenotto: buckwheat, parmesan mousse, jamón, egg yolk",
             "price": "15"
           },
           {
-            "name": "roasted sweetheart cabbage, tofu cream, feta & sesame",
+            "name": "sweetheart cabbage: tofu cream, feta & sesame",
             "price": "18"
           },
           {
-            "name": "chicken with green pea purée, mint & wild mushrooms",
+            "name": "tender chicken: green pea purée, mint & wild mushrooms",
             "price": "20"
           },
           {
-            "name": "seabass: broccolini, mashed potato, beurre blanc sauce",
-            "price": "23"
+            "name": "local sea bass: broccolini, potato purée, beurre blanc sauce",
+            "price": "24"
           }
         ]
       },
@@ -182,31 +187,27 @@
         "items": [
           {
             "name": "basque cheesecake",
-            "price": "8"
-          },
-          {
-            "name": "vegan carrot cake with coconut cream & miso caramel",
             "price": "9"
           },
           {
-            "name": "cottage cheese bites with sour cream & strawberry confit",
-            "price": "10"
+            "name": "vegan carrot cake: coconut cream, miso caramel",
+            "price": "9"
           },
           {
-            "name": "grilled peach with stracciatella & prosciutto",
-            "price": "11"
+            "name": "cottage cheese pancakes, aka slavic syrniki",
+            "price": "10"
           }
         ]
       }
     ]
   },
   "hours": {
-    "dinner": "Daily · 18:30 – 23:00",
-    "brunch": "Sat - Sun · 10:00 – 16:00"
+    "dinner": "Daily · 18:30 to 23:00",
+    "brunch": "Sat & Sun · 10:00 to 16:00"
   },
   "contact": {
     "address_line1": "Rua de Cedofeita, 333",
-    "address_line2": "4050-194 Porto",
+    "address_line2": "4050-181 Porto",
     "maps_url": "https://goo.gl/maps/tCB7nREtAGYkpvH79",
     "phone": "+351 920 112 892",
     "email": "info@altoporto.pt",
