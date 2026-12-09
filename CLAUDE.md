@@ -33,10 +33,11 @@ You are editing the live website of **alto porto**, a restaurant at Rua de Cedof
 
 ## Page structure (`index.html`)
 
-Sections in order: `hero` (big photo + "reserve a table"), `#story` (statement), quote band, `#menu` (dinner / brunch tabs, rendered by JS from site.json), wine note, `#gallery` (photos), Instagram block, footer with hours and contact.
+Sections in order: `hero` (big photo, Travellers' Choice badge, "reserve a table"), `#christmas` (temporary, hides itself after 25 Dec 2026; delete it after that), `#story` (statement), quote band, `#menu` (dinner / brunch tabs, rendered by JS from site.json), wine note with link to `/wine-list.pdf`, `#scent` (Zielinski & Rozen), `#gallery` (photos), Instagram block ("lately"), footer with hours, contact and Tripadvisor badges.
 
 - Elements with a `data-hours` attribute are filled from `site.json` by JS. Do not type hours into them.
-- The Instagram block is an iframe from `https://wp.altoporto.pt/instagram-embed/` (a small WordPress install used only for the live feed). Do not remove or change that iframe or its resize script.
+- The Instagram block (`#instaGrid`) shows 4 photos from `photos/` that link to @alto.porto. The old WordPress feed (wp.altoporto.pt) was removed in Dec 2026 because that server went down. For live posts, set `BEHOLD_FEED_ID` in the script under the grid to a Behold JSON feed ID (behold.so); if the feed fails, the 4 photos stay.
+- Elements with `data-hide-after="<ISO date>"` are removed by JS after that date (used for seasonal blocks).
 - The `<head>` contains JSON-LD structured data (Restaurant schema, and a Menu schema filled by JS). If you change address, phone, email or booking link, update the JSON-LD too.
 
 ## Brand rules (do not break these)

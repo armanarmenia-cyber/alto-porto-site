@@ -253,8 +253,20 @@
     max-width:var(--max); margin:0 auto;
   }
   .hero-top{
-    display:flex; flex-direction:column; gap:20px;
+    display:flex; justify-content:space-between; align-items:flex-start; gap:20px;
   }
+  .hero-award, .hero-award:link, .hero-award:visited{
+    display:flex; align-items:center; gap:14px;
+    color:var(--cream) !important; text-decoration:none !important;
+    opacity:0; transform:translateY(20px);
+    animation:fadeUp 1.2s var(--ease) 1.6s forwards;
+  }
+  .hero-award img{ height:52px; width:auto; display:block }
+  .hero-award span{
+    font-size:10px; letter-spacing:.26em; text-transform:uppercase; line-height:1.7;
+  }
+  .hero-award span b{ font-weight:500; color:var(--gold-soft); display:block }
+  .hero-award:hover span{ color:var(--gold-soft) }
   .hero-tagline{
     font-size:11px; letter-spacing:.32em; text-transform:uppercase;
     opacity:0; transform:translateY(20px);
@@ -652,6 +664,45 @@
   .footer-block a.xmas-link{ color:var(--gold-soft) !important; margin-top:10px }
   .footer-block a.xmas-link:hover{ color:var(--cream) !important }
 
+  /* ---------------- Zielinski & Rozen ---------------- */
+  .scent{
+    background:var(--paper); color:var(--ink);
+    padding:110px 40px; border-top:1px solid var(--line);
+  }
+  .scent-wrap{
+    max-width:var(--max); margin:0 auto;
+    display:grid; grid-template-columns:5fr 6fr; gap:80px; align-items:center;
+  }
+  .scent-photo{ aspect-ratio:4/5; overflow:hidden; border-radius:2px }
+  .scent-photo img{ width:100%; height:100%; object-fit:cover; display:block }
+  .scent-eyebrow{
+    font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--muted);
+  }
+  .scent-eyebrow::before{
+    content:""; display:inline-block; width:40px; height:1px;
+    background:var(--gold); vertical-align:middle; margin-right:18px;
+  }
+  .scent h2{
+    font-family:var(--brand); font-weight:400;
+    font-size:clamp(48px, 6vw, 88px); line-height:1; margin-top:22px;
+  }
+  .scent p{ font-size:16px; line-height:1.75; max-width:460px; margin-top:26px }
+  .scent-list{ list-style:none; margin-top:34px; max-width:460px; border-top:1px solid var(--line) }
+  .scent-list li{
+    display:flex; justify-content:space-between; gap:20px;
+    padding:14px 0; border-bottom:1px solid var(--line);
+    font-size:12px; letter-spacing:.2em; text-transform:uppercase;
+  }
+  .scent-list li span:last-child{ color:var(--wine); letter-spacing:.1em }
+  .scent-note{
+    margin-top:22px; font-family:var(--accent); font-style:italic; font-weight:300;
+    font-size:20px; color:var(--wine);
+  }
+  @media (max-width:780px){
+    .scent{ padding:80px 24px }
+    .scent-wrap{ grid-template-columns:1fr; gap:40px }
+  }
+
   /* ---------------- Christmas (temporary) ---------------- */
   .xmas{
     background:var(--paper-deep); text-align:center;
@@ -758,10 +809,6 @@
     padding:110px 40px;
   }
   .insta-wrap{ max-width:var(--max); margin:0 auto }
-  /* Feed fallback: keep the iframe invisible until it reports its height,
-     and drop the whole block if wp.altoporto.pt does not answer. */
-  .insta:not(.ig-ok) .insta-iframe{ visibility:hidden }
-  .insta.ig-off{ display:none }
   .insta-head{
     display:flex; justify-content:space-between; align-items:flex-end;
     margin-bottom:56px; flex-wrap:wrap; gap:18px;
@@ -783,7 +830,13 @@
   .insta-grid{
     display:grid; grid-template-columns:repeat(4, 1fr); gap:14px;
   }
-  @media (max-width:780px){ .insta-grid{ grid-template-columns:repeat(2,1fr) } }
+  .insta-grid.six{ grid-template-columns:repeat(3, 1fr) }
+  @media (max-width:780px){ .insta-grid, .insta-grid.six{ grid-template-columns:repeat(2,1fr) } }
+  .insta-tile img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;
+    transition:transform 1s var(--ease);
+  }
+  .insta-tile:hover img{ transform:scale(1.04) }
   .insta-tile{
     position:relative; aspect-ratio:1/1;
     overflow:hidden; border-radius:2px;
@@ -893,6 +946,10 @@
     .hero-title{ font-size:clamp(58px, 18vw, 100px); line-height:.92 }
     .hero-title-it{ font-size:10px; letter-spacing:.28em; margin-top:12px; padding-left:.3em }
     .hero-tagline{ font-size:10px; letter-spacing:.28em }
+    .hero-top{ flex-direction:column; gap:14px }
+    .hero-award{ gap:10px }
+    .hero-award img{ height:38px }
+    .hero-award span{ font-size:9px; letter-spacing:.22em; line-height:1.6 }
     .hero-meta{
       flex-direction:column;
       align-items:flex-start;
@@ -940,7 +997,11 @@
   <div class="hero-bg" id="heroBg"></div>
   <div class="hero-content">
     <div class="hero-top">
-      <div class="hero-tagline">Cedofeita 333 · since 2022</div>
+      <div class="hero-tagline">Cedofeita 333 · since 2023</div>
+      <a class="hero-award" href="https://www.tripadvisor.com/Restaurant_Review-g189180-d25291734-Reviews-Alto_Porto-Porto_Porto_District_Northern_Portugal.html" target="_blank" rel="noopener" aria-label="Tripadvisor Travellers' Choice 2025 and 2026">
+        <img src="/awards/travellers-choice-2026.svg" alt="Tripadvisor Travellers' Choice 2026 badge" width="42" height="52">
+        <span><b>Travellers' Choice</b>2025 &amp; 2026</span>
+      </a>
     </div>
     <div>
       <div class="hero-title-wrap">
@@ -1017,6 +1078,26 @@
   <a class="wine-link reveal" href="/wine-list.pdf" target="_blank" rel="noopener">View wine list (PDF)</a>
 </section>
 
+<!-- ZIELINSKI & ROZEN -->
+<section class="scent" id="scent">
+  <div class="scent-wrap">
+    <div class="scent-photo reveal">
+      <img src="photos/13.jpg" alt="Zielinski &amp; Rozen hand soap, hand cream and diffusers on a shelf at alto porto" loading="lazy" width="1333" height="2000">
+    </div>
+    <div>
+      <div class="scent-eyebrow reveal">Zielinski &amp; Rozen at alto</div>
+      <h2 class="reveal">the scent of alto</h2>
+      <p class="reveal">alto is the only place in Porto to find Zielinski &amp; Rozen perfumery. Hand care, body care and diffusers for the home. Ask our team to try them, or take a little of alto with you.</p>
+      <ul class="scent-list reveal">
+        <li><span>Hand care</span><span>from €19</span></li>
+        <li><span>Body care</span><span>from €25</span></li>
+        <li><span>Diffusers</span><span>from €45</span></li>
+      </ul>
+      <div class="scent-note reveal">available at the restaurant</div>
+    </div>
+  </div>
+</section>
+
 <!-- GALLERY -->
 <section class="gallery" id="gallery">
   <div class="gallery-head">
@@ -1062,53 +1143,38 @@
       <h2 class="reveal">lately</h2>
       <a class="insta-handle" href="https://www.instagram.com/alto.porto/" target="_blank" rel="noopener">@alto.porto ↗</a>
     </div>
-    <!-- Live Instagram feed via Smash Balloon on wp.altoporto.pt. Auto-updates.
-         The iframe page (wp.altoporto.pt/instagram-embed/) posts its height
-         via postMessage so we can resize this iframe and avoid internal scroll. -->
-    <iframe
-      id="instaIframe"
-      class="insta-iframe"
-      src="https://wp.altoporto.pt/instagram-embed/"
-      title="alto porto on Instagram"
-      loading="lazy"
-      referrerpolicy="no-referrer-when-downgrade"
-      scrolling="no"
-      style="width:100%; height:600px; border:0; background:transparent; display:block; overflow:hidden;">
-    </iframe>
+    <!-- Instagram grid. Shows these photos by default. To show live posts,
+         put a Behold JSON feed ID (behold.so) into BEHOLD_FEED_ID below. If the
+         feed fails or hits its limit, the photos below stay. -->
+    <div class="insta-grid" id="instaGrid">
+      <a class="insta-tile" href="https://www.instagram.com/alto.porto/" target="_blank" rel="noopener"><img src="photos/10.jpg" alt="crudo with kiwi and cucumber at alto porto" loading="lazy"></a>
+      <a class="insta-tile" href="https://www.instagram.com/alto.porto/" target="_blank" rel="noopener"><img src="photos/07.jpg" alt="cabbage parcel plated at alto porto" loading="lazy"></a>
+      <a class="insta-tile" href="https://www.instagram.com/alto.porto/" target="_blank" rel="noopener"><img src="photos/11.jpg" alt="seasonal plate with roasted root vegetables at alto porto" loading="lazy"></a>
+      <a class="insta-tile" href="https://www.instagram.com/alto.porto/" target="_blank" rel="noopener"><img src="photos/04.jpg" alt="table set for dinner at alto porto" loading="lazy"></a>
+    </div>
     <script>
-      window.addEventListener('message', function(e){
-        if (!e.data || e.data.type !== 'alto-ig-height') return;
-        var h = parseInt(e.data.height, 10);
-        if (!h || h < 200 || h > 5000) return;
-        var frame = document.getElementById('instaIframe');
-        if (frame) frame.style.height = h + 'px';
-      });
-    </script>
-    <script>
-      // Fallback: if the feed never reports its height (wp.altoporto.pt down),
-      // hide the "lately" block instead of showing a broken frame.
       (function(){
-        var sec = document.querySelector('.insta');
-        var frame = document.getElementById('instaIframe');
-        if (!sec || !frame) return;
-        var ok = false, timer = null;
-        function fail(){ if (!ok) sec.classList.add('ig-off'); }
-        window.addEventListener('message', function(e){
-          if (e.origin !== 'https://wp.altoporto.pt') return;
-          if (!e.data || e.data.type !== 'alto-ig-height') return;
-          ok = true; clearTimeout(timer);
-          sec.classList.remove('ig-off'); sec.classList.add('ig-ok');
-        });
-        frame.addEventListener('load', function(){
-          clearTimeout(timer); timer = setTimeout(fail, 4000);
-        });
-        if ('IntersectionObserver' in window){
-          new IntersectionObserver(function(entries, obs){
-            if (!entries[0].isIntersecting) return;
-            obs.disconnect();
-            setTimeout(function(){ if (!ok && timer === null) fail(); }, 10000);
-          }, { rootMargin:'400px' }).observe(sec);
-        }
+        var BEHOLD_FEED_ID = 'NYsFNwPMvrU8RrxaPJ1W';
+        if (!BEHOLD_FEED_ID) return;
+        var grid = document.getElementById('instaGrid');
+        fetch('https://feeds.behold.so/' + BEHOLD_FEED_ID)
+          .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+          .then(function(d){
+            var posts = (d && d.posts || []).filter(function(p){ return p.sizes && p.sizes.medium && p.sizes.medium.mediaUrl; }).slice(0, 6);
+            if (posts.length < 4) return;
+            if (posts.length > 4) posts = posts.slice(0, posts.length >= 6 ? 6 : 4);
+            grid.innerHTML = '';
+            grid.classList.toggle('six', posts.length === 6);
+            posts.forEach(function(p){
+              var a = document.createElement('a');
+              a.className = 'insta-tile'; a.href = p.permalink; a.target = '_blank'; a.rel = 'noopener';
+              var img = document.createElement('img');
+              img.src = p.sizes.medium.mediaUrl; img.loading = 'lazy';
+              img.alt = (p.prunedCaption || p.caption || 'alto porto on Instagram').split('\n')[0].slice(0, 120);
+              a.appendChild(img); grid.appendChild(a);
+            });
+          })
+          .catch(function(){ /* keep the default photos */ });
       })();
     </script>
   </div>
