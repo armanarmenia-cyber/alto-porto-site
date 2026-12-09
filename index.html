@@ -58,6 +58,7 @@
     "longitude": "-8.6189"
   },
   "hasMap": "https://goo.gl/maps/tCB7nREtAGYkpvH79",
+  "award": ["Tripadvisor Travellers' Choice 2025", "Tripadvisor Travellers' Choice 2026"],
   "openingHoursSpecification": [
     { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "18:30", "closes": "23:00", "name": "Dinner" },
     { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday","Sunday"], "opens": "10:00", "closes": "16:00", "name": "Brunch" }
@@ -65,6 +66,7 @@
   "sameAs": [
     "https://www.instagram.com/alto.porto/",
     "https://www.thefork.pt/restaurante/alto-porto-r801599",
+    "https://www.tripadvisor.com/Restaurant_Review-g189180-d25291734-Reviews-Alto_Porto-Porto_Porto_District_Northern_Portugal.html",
     "https://g.page/altoporto"
   ],
   "potentialAction": [
@@ -650,6 +652,38 @@
   .footer-block a.xmas-link{ color:var(--gold-soft) !important; margin-top:10px }
   .footer-block a.xmas-link:hover{ color:var(--cream) !important }
 
+  /* ---------------- Christmas (temporary) ---------------- */
+  .xmas{
+    background:var(--paper-deep); text-align:center;
+    padding:70px 40px 76px;
+    border-bottom:1px solid var(--line);
+  }
+  .xmas-eyebrow{
+    font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--muted);
+    display:inline-flex; align-items:center; gap:14px;
+  }
+  .xmas-eyebrow::before, .xmas-eyebrow::after{ content:""; width:30px; height:1px; background:var(--gold) }
+  .xmas-title{
+    font-family:var(--brand); font-weight:400; color:var(--wine);
+    font-size:clamp(52px, 9vw, 104px); line-height:1; margin-top:18px;
+  }
+  .xmas-terms{ margin-top:14px; font-size:12px; letter-spacing:.24em; text-transform:uppercase; color:var(--ink) }
+  .xmas-actions{ margin-top:30px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap }
+  .xmas-btn, .xmas-btn:link, .xmas-btn:visited{
+    display:inline-block; padding:16px 30px; border-radius:999px;
+    font-size:11px; letter-spacing:.24em; text-transform:uppercase; font-weight:500;
+    border:1px solid var(--ink); color:var(--ink); background:transparent;
+    transition:background .3s var(--ease), color .3s var(--ease);
+  }
+  .xmas-btn:hover{ background:var(--ink); color:var(--cream) }
+  .xmas-btn.solid, .xmas-btn.solid:link, .xmas-btn.solid:visited{ background:var(--wine); border-color:var(--wine); color:var(--cream) }
+  .xmas-btn.solid:hover{ background:var(--wine-deep); border-color:var(--wine-deep) }
+  @media (max-width:780px){ .xmas{ padding:56px 24px 60px } }
+
+  /* ---------------- Awards (footer) ---------------- */
+  .tc-badges{ display:flex; gap:12px; align-items:flex-end; margin-top:24px }
+  .tc-badges img{ height:88px; width:auto; border-radius:4px; display:block }
+
   /* ---------------- Gallery ---------------- */
   .gallery{ padding:60px 40px 130px; max-width:var(--max); margin:0 auto }
   .gallery-head{
@@ -930,6 +964,17 @@
   </div>
 </section>
 
+<!-- CHRISTMAS (temporary: removed automatically after 25 December) -->
+<section class="xmas" id="christmas" data-hide-after="2026-12-26T00:00:00Z">
+  <div class="xmas-eyebrow">24 &amp; 25 December</div>
+  <h2 class="xmas-title">christmas dinner</h2>
+  <p class="xmas-terms">6 moments · €55 per person · drinks not included</p>
+  <div class="xmas-actions">
+    <a class="xmas-btn" href="/christmas/">See the menu</a>
+    <a class="xmas-btn solid" href="https://widget.thefork.com/8491f86c-254a-40ed-b561-c9dd1dbabe26" target="_blank" rel="noopener">Book a table</a>
+  </div>
+</section>
+
 <!-- BRAND STATEMENT -->
 <section class="statement" id="story">
   <div class="statement-eyebrow reveal">A note from the house</div>
@@ -1075,6 +1120,10 @@
     <div>
       <div class="footer-mark">alto<span class="sub">porto</span></div>
       <p>A refined brunch &amp; dinner destination in the heart of Porto. New Classic, without the fuss.</p>
+      <a class="tc-badges" href="https://www.tripadvisor.com/Restaurant_Review-g189180-d25291734-Reviews-Alto_Porto-Porto_Porto_District_Northern_Portugal.html" target="_blank" rel="noopener" aria-label="alto porto on Tripadvisor: Travellers' Choice 2025 and 2026">
+        <img src="https://static.tacdn.com/img2/travelers_choice/widgets/tchotel_2026_L.png" alt="Tripadvisor Travellers' Choice 2026" width="200" height="262" loading="lazy">
+        <img src="https://static.tacdn.com/img2/travelers_choice/widgets/tchotel_2025_L.png" alt="Tripadvisor Travellers' Choice Awards 2025" width="200" height="220" loading="lazy">
+      </a>
     </div>
     <div class="footer-block">
       <h4>Visit</h4>
