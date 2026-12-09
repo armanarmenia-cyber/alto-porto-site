@@ -5,4 +5,13 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
+  <!-- Christmas 2026: remove these two after 25 December -->
+  <url>
+    <loc>https://altoporto.pt/christmas/</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://altoporto.pt/natal/</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
 </urlset>
