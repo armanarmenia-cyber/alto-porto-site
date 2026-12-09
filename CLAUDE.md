@@ -50,7 +50,8 @@ Sections in order: `hero` (big photo, Travellers' Choice badge, "reserve a table
 
 ## Photos
 
-- Put new photos in `photos/`. Resize before adding: about 2000px on the long side, JPEG, under ~500 KB. Use simple file names without spaces (`13.jpg`).
+- Put new photos in `photos/`. Resize before adding: about 2000px on the long side, JPEG, under ~500 KB. Use simple file names without spaces (`14.jpg`).
+- `.gitignore` blocks everything in `photos/` except the files listed there. For every new photo, add a line like `!photos/14.jpg` to `.gitignore`, or it will never reach GitHub and the site will show a broken image.
 - Always fill in a meaningful `alt` text.
 
 ## Before you finish
