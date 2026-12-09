@@ -23,7 +23,9 @@ Static single-page site for **alto porto**, the restaurant at Rua de Cedofeita, 
 
 Two ways:
 
-1. **Admin page** at `/admin` (coming soon) — visual forms, save → site updates.
+1. **Admin page** at `/admin` — paste the menu, change hours, save → site updates in ~30 seconds.
+
+> Editing the site with Claude? Read `CLAUDE.md` first.
 2. **Directly edit `data/site.json`**, commit, push. Netlify redeploys in ~30 seconds.
 
 ## How to edit other things
