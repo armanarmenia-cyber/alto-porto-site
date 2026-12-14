@@ -734,7 +734,30 @@
   .xmas-btn:hover{ background:var(--ink); color:var(--cream) }
   .xmas-btn.solid, .xmas-btn.solid:link, .xmas-btn.solid:visited{ background:var(--wine); border-color:var(--wine); color:var(--cream) }
   .xmas-btn.solid:hover{ background:var(--wine-deep); border-color:var(--wine-deep) }
-  @media (max-width:780px){ .xmas{ padding:56px 24px 60px } }
+  .xmas-days{
+    display:grid; grid-template-columns:repeat(2, minmax(0, 300px)); gap:16px;
+    justify-content:center; margin-top:34px;
+  }
+  .xmas-day{
+    border:1px solid var(--line); border-radius:4px; padding:22px 18px 24px;
+    display:flex; flex-direction:column; align-items:center; gap:6px;
+  }
+  .xmas-day-date{ font-family:var(--brand); font-size:26px; line-height:1.1 }
+  .xmas-day-status{
+    font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--wine);
+    margin-bottom:14px;
+  }
+  .xmas-day .xmas-btn{ padding:15px 24px; letter-spacing:.18em; white-space:nowrap }
+  .xmas-menu, .xmas-menu:link, .xmas-menu:visited{
+    display:inline-block; margin-top:26px; padding-bottom:4px;
+    font-size:11px; letter-spacing:.24em; text-transform:uppercase;
+    color:var(--ink); border-bottom:1px solid var(--gold);
+  }
+  .xmas-menu:hover{ color:var(--wine); border-color:var(--wine) }
+  @media (max-width:780px){
+    .xmas{ padding:56px 24px 60px }
+    .xmas-days{ grid-template-columns:1fr; max-width:320px; margin-left:auto; margin-right:auto }
+  }
 
   /* ---------------- Awards (footer) ---------------- */
   .tc-badges{ display:flex; gap:12px; align-items:flex-end; margin-top:24px }
@@ -1035,10 +1058,19 @@
   <div class="xmas-eyebrow">24 &amp; 25 December</div>
   <h2 class="xmas-title">christmas dinner</h2>
   <p class="xmas-terms">6 moments · €55 per person · drinks not included</p>
-  <div class="xmas-actions">
-    <a class="xmas-btn" href="/christmas/">See the menu</a>
-    <a class="xmas-btn solid" href="https://widget.thefork.com/8491f86c-254a-40ed-b561-c9dd1dbabe26" target="_blank" rel="noopener">Book a table</a>
+  <div class="xmas-days">
+    <div class="xmas-day">
+      <div class="xmas-day-date">24 December</div>
+      <div class="xmas-day-status">fully booked</div>
+      <a class="xmas-btn" href="https://alto-porto-christmas-2026.arman-grigor-5041.chatgpt.site" target="_blank" rel="noopener">Join the waiting list</a>
+    </div>
+    <div class="xmas-day">
+      <div class="xmas-day-date">25 December</div>
+      <div class="xmas-day-status">tables from 9 pm</div>
+      <a class="xmas-btn solid" href="https://widget.thefork.com/8491f86c-254a-40ed-b561-c9dd1dbabe26" target="_blank" rel="noopener">Book a table</a>
+    </div>
   </div>
+  <a class="xmas-menu" href="/christmas/">See the Christmas menu</a>
 </section>
 
 <!-- BRAND STATEMENT -->

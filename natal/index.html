@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Jantar de Natal no Porto · aberto a 24 e 25 de dezembro · alto porto</title>
-<meta name="description" content="Aberto na Consoada e no dia de Natal no Porto: jantar de Natal em 6 momentos no alto porto, 55 € por pessoa, bebidas não incluídas. Rua de Cedofeita 333. Reserve no TheFork." />
+<meta name="description" content="Jantar de Natal no Porto, no alto porto: a Consoada (24 de dezembro) está esgotada, inscreva-se na lista de espera. Dia de Natal (25 de dezembro): mesas a partir das 21h, 6 momentos, 55 € por pessoa, bebidas não incluídas." />
 <meta name="theme-color" content="#1a1612" />
 <link rel="canonical" href="https://altoporto.pt/natal/" />
 <link rel="alternate" hreflang="pt-PT" href="https://altoporto.pt/natal/" />
@@ -54,7 +54,7 @@
     "price": "55",
     "priceCurrency": "EUR",
     "url": "https://widget.thefork.com/8491f86c-254a-40ed-b561-c9dd1dbabe26",
-    "availability": "https://schema.org/InStock",
+    "availability": "https://schema.org/SoldOut",
     "validFrom": "2026-11-15T00:00:00+00:00"
    },
    "performer": {
@@ -68,7 +68,7 @@
    "name": "Jantar de Natal no alto porto",
    "description": "Jantar de Natal em 6 momentos no alto porto, na Cedofeita, Porto. 55 € por pessoa, bebidas não incluídas.",
    "inLanguage": "pt-PT",
-   "startDate": "2026-12-25T18:30:00+00:00",
+   "startDate": "2026-12-25T21:00:00+00:00",
    "endDate": "2026-12-25T23:00:00+00:00",
    "eventStatus": "https://schema.org/EventScheduled",
    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
@@ -96,7 +96,7 @@
     "price": "55",
     "priceCurrency": "EUR",
     "url": "https://widget.thefork.com/8491f86c-254a-40ed-b561-c9dd1dbabe26",
-    "availability": "https://schema.org/InStock",
+    "availability": "https://schema.org/LimitedAvailability",
     "validFrom": "2026-11-15T00:00:00+00:00"
    },
    "performer": {
@@ -190,6 +190,14 @@
   }
   .foot a{ border-bottom:1px solid var(--gold); padding-bottom:2px }
 
+  .days{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:28px }
+  .day{ border:1px solid var(--line); border-radius:4px; padding:18px 12px 20px }
+  .day-date{ font-family:var(--brand); font-size:24px; line-height:1.1 }
+  .day-status{ margin-top:6px; font-size:10px; letter-spacing:.24em; text-transform:uppercase; color:var(--wine) }
+  .day a{ display:inline-block; margin-top:14px; font-size:10px; letter-spacing:.22em; text-transform:uppercase; border-bottom:1px solid var(--gold); padding-bottom:3px }
+  .ctas{ display:flex; flex-direction:column; align-items:center; gap:4px }
+  .cta.ghost{ white-space:nowrap; background:transparent; color:var(--ink); border:1px solid var(--ink); margin-top:14px }
+  .cta.ghost:hover{ background:var(--ink); color:#f6f0e0 }
   @media (max-width:780px){
     .top, .foot{ padding-left:22px; padding-right:22px }
   }
@@ -208,6 +216,10 @@
   <div class="dates">24 e 25 de dezembro</div>
   <div class="open">abertos na Consoada e no dia de Natal</div>
   <div class="terms">6 momentos · 55 € por pessoa</div>
+  <div class="days">
+    <div class="day"><div class="day-date">24 de dezembro</div><div class="day-status">esgotado</div><a href="https://alto-porto-christmas-2026.arman-grigor-5041.chatgpt.site" target="_blank" rel="noopener">Lista de espera</a></div>
+    <div class="day"><div class="day-date">25 de dezembro</div><div class="day-status">mesas a partir das 21h</div><a href="https://widget.thefork.com/8491f86c-254a-40ed-b561-c9dd1dbabe26" target="_blank" rel="noopener">Reservar mesa</a></div>
+  </div>
 
   <div class="course">
     <h2>boas-vindas</h2>
@@ -243,7 +255,10 @@
     <ul><li>bolo de gengibre com pera &amp; beurre noisette</li></ul>
   </div>
 
-  <a class="cta" href="https://widget.thefork.com/8491f86c-254a-40ed-b561-c9dd1dbabe26" target="_blank" rel="noopener">Reservar mesa</a>
+  <div class="ctas">
+    <a class="cta" href="https://widget.thefork.com/8491f86c-254a-40ed-b561-c9dd1dbabe26" target="_blank" rel="noopener">Reservar 25 de dezembro</a>
+    <a class="cta ghost" href="https://alto-porto-christmas-2026.arman-grigor-5041.chatgpt.site" target="_blank" rel="noopener">Lista de espera · 24 dez</a>
+  </div>
   <p class="note">55 € por pessoa · bebidas não incluídas</p>
 </section>
 
